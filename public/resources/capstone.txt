@@ -1,0 +1,21 @@
+Mettle | Planned capstone checklist
+
+[ ] Project summary
+[ ] Problem and current process
+[ ] Opportunity screening
+[ ] Alternatives considered
+[ ] Workflow diagram
+[ ] Input and output specifications
+[ ] AI instructions or configuration
+[ ] Human-review and escalation design
+[ ] Practice dataset or data description
+[ ] Prototype evidence
+[ ] Test-case table
+[ ] Error and revision log
+[ ] Privacy and security review
+[ ] Copyright and values review
+[ ] Measurement plan
+[ ] Adoption decision memo
+[ ] Learner reflection
+
+Use fictional or redacted data only. Assessment is not available.

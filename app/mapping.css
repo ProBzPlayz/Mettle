@@ -1,0 +1,243 @@
+.mapFigure,
+.mapping {
+  overflow-wrap: anywhere;
+}
+.mapBoard,
+.mapGrid,
+.mapStages,
+.mapPair,
+.mapAside {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mapBoard {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.mapBoard div,
+.mapTile,
+.mapFocus,
+.mapFork strong {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 620;
+}
+.mapBoard small {
+  display: block;
+  margin-bottom: 6px;
+  opacity: 0.88;
+}
+.mapBoard strong {
+  grid-column: 1/-1;
+  grid-row: 3;
+  padding: 18px 6%;
+  text-align: center;
+  color: var(--action);
+  font: 550 1.34em/1.25 var(--serif);
+}
+.mapFigure .mapFocus {
+  background: var(--action);
+  color: var(--on);
+}
+.mapTile {
+  font-weight: 400;
+  margin: 6px 0;
+}
+.mapFigure .mapTile h3 {
+  font: 550 1.27em/1.15 var(--serif);
+  margin: 6px 0 10px;
+}
+.mapBoundary,
+.mapRisk,
+.mapFork p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+.mapRisk,
+.mapBoundary {
+  color: var(--warning);
+  background: var(--caution);
+  border-radius: 10px;
+  font-size: 0.95em;
+  font-weight: 550;
+}
+.mapBoundary {
+  border-top: 5px solid var(--warning);
+  margin: 12px 0;
+}
+.mapFigure svg {
+  color: var(--action);
+  flex-shrink: 0;
+}
+.mapStages {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.mapStages .mapTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+}
+.mapNext {
+  position: absolute;
+  right: -26px;
+  top: 45%;
+}
+.mapStages .mapRisk {
+  margin-top: auto;
+  padding: 9px;
+}
+.mapFlow {
+  text-align: center;
+}
+.mapFlow svg {
+  margin: 5px auto;
+}
+.mapFlow .mapRisk {
+  margin: 8px 0 0 auto;
+  width: 85%;
+  text-align: left;
+  border-left: 3px solid var(--warning);
+}
+.mapFork {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 14px;
+  align-items: start;
+  padding-bottom: 24px;
+  position: relative;
+}
+.mapFork strong {
+  text-align: center;
+  position: relative;
+  color: var(--action);
+}
+.mapFork strong svg {
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 10px);
+}
+.mapFork:not(:last-child):before {
+  content: "";
+  position: absolute;
+  inset: 15px auto 0 15%;
+  border-left: 1px solid var(--accent);
+}
+.mapFork p {
+  padding: 6px 0;
+  align-items: baseline;
+}
+.mapNote,
+.mapAside,
+.mapping details {
+  width: 100%;
+  background: var(--quiet);
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+.mapAside p:first-child {
+  font: 550 1.25rem/1.3 var(--serif);
+  color: var(--action);
+}
+.mapPair {
+  grid-template-columns: 3fr 2fr;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.mapping :is(label, .stack) {
+  min-width: 0;
+  align-content: start;
+}
+.mapping .stack {
+  width: 100%;
+}
+.mapping summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.mapping details div {
+  margin-top: 12px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.mapping label.mapVerify {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+.mapVerify input {
+  margin-top: 4px;
+  accent-color: var(--action);
+  width: 18px;
+  height: 18px;
+}
+@container (max-width:650px) {
+  .mapStages {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .mapFlow .mapStages {
+    gap: 0;
+    border-left: 2px solid var(--accent);
+    margin-left: 10px;
+    width: calc(100% - 10px);
+  }
+  .mapFlow .mapStages > div {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    text-align: left;
+  }
+  .mapFlow .mapStages svg {
+    transform: rotate(-90deg);
+  }
+  .mapNext {
+    top: auto;
+    right: 48%;
+    bottom: -26px;
+    transform: rotate(90deg);
+  }
+  .mapBoard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mapBoard strong {
+    grid-row: 4;
+  }
+}
+@container (max-width:510px) {
+  .mapGrid,
+  .mapAside,
+  .mapPair,
+  .mapFork {
+    grid-template-columns: 1fr;
+  }
+  .mapBoard div {
+    padding: 10px;
+    font-size: 0.93em;
+  }
+  .mapFork:not(:last-child):before {
+    display: none;
+  }
+  .mapFork p {
+    padding: 8px;
+  }
+  .mapFlow .mapRisk {
+    width: 100%;
+  }
+}
+@container (max-width:340px) {
+  .mapBoard {
+    grid-template-columns: 1fr;
+  }
+  .mapBoard strong {
+    grid-row: 7;
+  }
+}

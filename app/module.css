@@ -1,0 +1,404 @@
+.jumpList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  font-size: 0.88rem;
+  color: var(--action);
+  line-height: 1.4;
+}
+.jumpList a {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+.lesson [id^="work-"] {
+  scroll-margin-top: 88px;
+}
+.localNote {
+  color: var(--muted);
+  font-size: 0.91rem;
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+}
+.lesson {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.lesson > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.prose {
+  display: grid;
+  gap: 18px;
+}
+.prose :is(ul, ol) {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.4em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li {
+  padding-left: 0.3em;
+}
+.prose li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+.prose strong {
+  font-weight: 660;
+  color: var(--ink);
+}
+.prose.example,
+.prose.warning,
+.prose.recap,
+.prose.summary {
+  padding: clamp(20px, 4cqw, 34px);
+  background: var(--quiet);
+  border-radius: var(--radius);
+  gap: 14px;
+}
+.prose.example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.prose.example h3 {
+  font: var(--weight) 1.55em/1.24 var(--serif);
+  letter-spacing: -0.035em;
+}
+.prose.example h3 strong {
+  font-weight: inherit;
+}
+.prose.warning {
+  background: var(--caution);
+  color: var(--warning);
+  font-size: 0.94em;
+}
+.prose.warning strong {
+  color: var(--warning);
+}
+.prose.summary {
+  background: var(--action);
+}
+.prose.summary :is(.label, p, li, li::marker) {
+  color: var(--on);
+}
+.plate {
+  width: 100%;
+  background: linear-gradient(150deg, var(--quiet), var(--paper));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(16px, 3.6cqw, 30px);
+  font-size: 0.97rem;
+  line-height: 1.45;
+  margin-block: 10px;
+}
+.plate figcaption {
+  font: 550 1.65em/1.2 var(--serif);
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+}
+.plate > p {
+  margin-top: 20px;
+  font-size: 0.95em;
+  color: var(--action);
+}
+.plate ol {
+  display: grid;
+  gap: 20px;
+}
+.plate li {
+  position: relative;
+}
+.flow ol {
+  grid-template-columns: repeat(6, 1fr);
+  padding-bottom: 118px;
+}
+:is(.flow, .chain) li > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 640;
+  line-height: 1.32;
+  gap: 11px;
+  padding: 15px 4px;
+  color: var(--ink);
+}
+.flow li > div svg {
+  color: var(--action);
+}
+.flow li:nth-child(3) > div,
+.chain li:last-child > div {
+  color: var(--on);
+  background: var(--action);
+}
+.flow li:nth-child(3) > div svg,
+.chain li:last-child svg {
+  color: var(--on);
+}
+.plate .connector {
+  position: absolute;
+  right: -18px;
+  top: calc(50% - 8px);
+  color: var(--action);
+}
+.flow aside {
+  position: absolute;
+  top: calc(100% + 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  color: var(--error);
+  background: #fff4ef;
+  border: 1px solid #e9b7a8;
+  border-radius: 12px;
+  gap: 4px 8px;
+  font-size: 0.89rem;
+}
+.flow aside:before {
+  content: "";
+  height: 24px;
+  border-left: 2px dashed;
+  position: absolute;
+  bottom: 100%;
+}
+.chain ol {
+  grid-template-columns: repeat(4, 1fr);
+}
+.chain li > div {
+  align-items: start;
+  text-align: left;
+  padding: 14px;
+  box-shadow: 0 4px 0 var(--line);
+  font-size: 0.96em;
+}
+.chain small {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  letter-spacing: 0.08em;
+}
+.chain li:nth-child(5) {
+  grid-area: 2/4;
+}
+.chain li:nth-child(6) {
+  grid-area: 2/3;
+}
+.chain li:nth-child(7) {
+  grid-area: 2/2;
+}
+.chain li:nth-child(8) {
+  grid-area: 2/1;
+}
+.chain li:nth-child(n + 5) .connector {
+  right: auto;
+  left: -18px;
+  transform: rotate(180deg);
+}
+.chain li:nth-child(4) .connector {
+  top: auto;
+  bottom: -19px;
+  right: calc(50% - 8px);
+  transform: rotate(90deg);
+}
+.ladder ol {
+  gap: 9px;
+  counter-reset: step;
+}
+.ladder li {
+  background: var(--surface);
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-left: 5px solid var(--progress);
+}
+.ladder li b {
+  white-space: nowrap;
+  flex: none;
+  font: 550 1.5rem var(--serif);
+}
+.ladder li:nth-child(2) {
+  margin-left: 4%;
+  border-color: #afa34f;
+}
+.ladder li:nth-child(3) {
+  margin-left: 8%;
+  border-color: #d28b3f;
+}
+.ladder li:last-child {
+  margin-left: 12%;
+  border-color: var(--error);
+}
+.plate table {
+  width: 100%;
+  table-layout: fixed;
+}
+.plate th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--action);
+  padding-bottom: 12px;
+}
+.plate :is(td, th):last-child {
+  padding-left: 7%;
+}
+.plate td {
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+  position: relative;
+}
+.plate td:first-child {
+  padding-right: 7%;
+}
+.plate td:first-child:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -10%;
+  width: 20%;
+  border-top: 2px dotted var(--accent);
+}
+.lesson :is(.panel, .plate) {
+  scroll-margin-top: 85px;
+}
+.lesson .panel h2 {
+  font-size: 1.55em;
+  margin: 0;
+}
+.lesson .practice fieldset {
+  min-width: 0;
+}
+.lesson .practice label {
+  font-size: 0.95em;
+}
+.practice label.customTask,
+.workbook label {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.workbook textarea,
+.workbook select,
+.customTask textarea {
+  display: block;
+  background: var(--paper);
+  padding: 12px;
+  color: var(--body);
+  border: 1px solid var(--muted);
+  border-radius: 9px;
+  resize: vertical;
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+}
+.workbook :is(textarea, select):focus {
+  background: var(--surface);
+}
+.workbook .part {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 20px 0 4px;
+  width: 100%;
+  color: var(--action);
+  font-family: var(--serif);
+  font-weight: 550;
+  font-size: 1.35em;
+}
+.workbook .part span {
+  font: 600 0.8rem var(--sans);
+  padding: 7px 12px;
+  background: var(--quiet);
+  border-radius: 40px;
+  white-space: nowrap;
+}
+.workbook .muted {
+  white-space: pre-line;
+}
+.pending {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 1rem;
+  color: var(--action);
+  text-decoration: underline;
+}
+.series details summary {
+  font-size: 1rem;
+}
+.series details summary:before {
+  content: "+";
+}
+.series details[open] summary:before {
+  content: "−";
+}
+@container (max-width:645px) {
+  .plate:is(.flow, .chain) ol {
+    grid-template-columns: 1fr;
+    padding-bottom: 0;
+  }
+  .plate:is(.flow, .chain) li {
+    grid-area: auto;
+  }
+  .plate:is(.flow, .chain) li > div {
+    height: auto;
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    padding: 14px;
+    font-size: 1em;
+  }
+  .plate:is(.flow, .chain) li .connector {
+    left: 16px;
+    right: auto;
+    top: auto;
+    bottom: -19px;
+    transform: rotate(90deg);
+  }
+  .flow aside {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: auto;
+    margin: 19px 0 0 32px;
+    justify-content: start;
+  }
+  .flow aside:before {
+    height: 19px;
+  }
+  .chain small {
+    display: none;
+  }
+  .ladder li:nth-child(n) {
+    margin-left: 0;
+    padding: 12px;
+  }
+  .plate.compare {
+    font-size: 0.89rem;
+  }
+  .lesson .panel {
+    padding: 16px;
+  }
+}

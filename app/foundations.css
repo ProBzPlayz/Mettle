@@ -1,0 +1,318 @@
+.atlas ol {
+  gap: 10px;
+}
+.atlas li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 13px;
+}
+.atlas li b,
+.sortRow small {
+  font: 600 0.86rem var(--sans);
+  border-radius: 50%;
+  background: var(--quiet);
+  color: var(--action);
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+}
+.atlas li p {
+  font-size: 0.96em;
+  margin-top: 4px;
+}
+.anatomy ol {
+  gap: 21px;
+}
+.anatomy li {
+  align-items: center;
+}
+.anatomy li svg {
+  position: absolute;
+  bottom: -20px;
+  left: 24px;
+  color: var(--action);
+}
+.anatomy li:nth-child(5),
+.riskMap .hub {
+  background: var(--action);
+  color: var(--on);
+}
+.anatomy li:nth-child(5) p {
+  color: inherit;
+}
+.anatomy li:nth-child(9) {
+  border: 1px dashed var(--error);
+}
+.patterns ol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.patterns li {
+  flex-direction: column;
+  gap: 10px;
+}
+.patterns svg {
+  color: var(--action);
+}
+.atlasNote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.riskMap {
+  display: grid;
+  grid-template-columns: 1fr 22% 1fr;
+  gap: 10px 24px;
+  position: relative;
+  isolation: isolate;
+  align-items: stretch;
+}
+.riskMap .hub {
+  grid-column: 2;
+  grid-row: 1/6;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  font-weight: 650;
+  position: relative;
+}
+.riskMap:before {
+  content: "";
+  position: absolute;
+  inset: 9% 41%;
+  border: 1px solid var(--accent);
+  border-radius: 15px;
+  z-index: -2;
+}
+.riskMap button {
+  position: relative;
+  padding: 11px 9px;
+  min-height: 54px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92em;
+  font-weight: 580;
+}
+.riskMap button:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  background: var(--accent);
+  width: 55%;
+  z-index: -1;
+  left: 100%;
+}
+.riskMap button:nth-child(odd):before {
+  left: auto;
+  right: 100%;
+}
+.riskMap button[aria-pressed="true"],
+.riskMap button:hover {
+  background: var(--caution);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+.riskInfo {
+  background: var(--surface);
+  padding: 15px;
+  border-radius: 12px;
+  min-height: 72px;
+}
+.levels li {
+  border-left: 4px solid var(--accent);
+}
+.levels li:nth-child(2) {
+  margin-left: 4%;
+}
+.levels li:nth-child(3) {
+  margin-left: 8%;
+  border-color: var(--warning);
+}
+.levels li:last-child {
+  margin-left: 12%;
+  border-color: var(--error);
+}
+.stop {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--error);
+  font-weight: 650;
+  margin-top: 10px;
+}
+.lesson blockquote {
+  padding: 14px 20px;
+  border-left: 3px solid var(--action);
+  background: var(--quiet);
+  border-radius: 0 12px 12px 0;
+}
+.lesson .caseNote {
+  gap: 12px;
+}
+.lesson .caseNote h2 {
+  font-size: 1.5em;
+  margin: 0;
+}
+.sortCards {
+  display: grid;
+  gap: 14px;
+}
+.sortRow {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  font-size: 1rem;
+}
+.sortRow label span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.sortRow select {
+  display: block;
+  width: 100%;
+  background: var(--surface);
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid var(--muted);
+  margin-top: 14px;
+  text-overflow: ellipsis;
+}
+.sortRow .notice {
+  margin-top: 12px;
+}
+.sorting [role="status"] {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.pathfinder ol {
+  gap: 24px;
+}
+.pathfinder li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+}
+.pathfinder li:not(:last-child):after {
+  content: "↓";
+  color: var(--action);
+  position: absolute;
+  bottom: -23px;
+  left: 24px;
+}
+.pathfinder .active {
+  border-color: var(--accent);
+}
+.pathfinder fieldset legend {
+  font-weight: 650;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.pathfinder button[aria-pressed] {
+  background: var(--paper);
+  padding: 9px 16px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  min-height: 44px;
+}
+.pathfinder button[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--action);
+}
+.pathfinder button:last-child[aria-pressed="true"] {
+  background: var(--error);
+}
+.pathfinder li p {
+  margin-top: 12px;
+  font-size: 0.94rem;
+}
+.pathfinder button:disabled,
+.journal button:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.pathfinder [role="status"]:empty {
+  display: none;
+}
+.cardReview {
+  font-size: 0.92em;
+  background: var(--quiet);
+  padding-inline: 18px;
+  border-radius: 12px;
+}
+.cardReview summary {
+  justify-content: flex-start;
+}
+.cardReview summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.cardReview[open] summary:after {
+  content: "−";
+}
+.cardReview dl div {
+  padding-bottom: 14px;
+}
+.cardReview dt {
+  color: var(--action);
+  font-weight: 650;
+}
+.cardReview dd {
+  white-space: pre-wrap;
+}
+.journal button:disabled.btn {
+  color: var(--body);
+}
+.journal label + button {
+  font-size: 0.87rem;
+}
+@container (max-width:560px) {
+  .riskMap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 14px;
+  }
+  .riskMap .hub {
+    grid-area: 1/1/2/3;
+    flex-direction: row;
+    aspect-ratio: auto;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .riskMap:before {
+    inset: 0 50% 9%;
+    border-width: 0 0 0 1px;
+  }
+  .riskMap button:before {
+    width: 10%;
+  }
+  .patterns ol {
+    grid-template-columns: 1fr;
+  }
+  .levels li:nth-child(n) {
+    margin: 0;
+  }
+  .atlas li {
+    padding: 12px;
+    gap: 10px;
+  }
+  .sortRow {
+    padding: 12px;
+  }
+}

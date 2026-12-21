@@ -1,0 +1,134 @@
+.prototypeFigure,
+.prototypeLab {
+  overflow-wrap: anywhere;
+}
+.protoStep,
+.protoStop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.protoStep {
+  animation: proto-in 0.25s ease-out;
+}
+@keyframes proto-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .protoStep {
+    animation: none;
+  }
+}
+.protoStep svg,
+.protoStop svg {
+  flex: none;
+}
+.protoStep span,
+.protoStep svg,
+.protoStep p {
+  color: var(--action);
+}
+.protoStep span {
+  font-size: 0.9em;
+  font-weight: 700;
+  background: var(--quiet);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.protoStep small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.93em;
+}
+.protoChain {
+  text-align: center;
+}
+.protoChain svg {
+  margin: 4px auto;
+  color: var(--action);
+}
+.protoChain strong {
+  display: block;
+  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.protoChain > div:last-child strong {
+  background: var(--action);
+  color: white;
+}
+.protoStop {
+  margin: 16px 0;
+  color: var(--error);
+  border: 2px dotted currentColor;
+  text-align: left;
+}
+.protoStop svg {
+  color: inherit;
+  margin: 0;
+}
+.protoStep > span {
+  flex: none;
+  white-space: nowrap;
+}
+.prototypeFigure .opTable table {
+  table-layout: auto;
+}
+.prototypeFigure .opTable :is(th, td):last-child {
+  padding-left: 13px;
+}
+.prototypeFigure .opTable :is(td, th) {
+  min-width: 152px;
+}
+@container (max-width:420px) {
+  :is(.prototypeLab, .prototypeFigure) .opTable tbody th {
+    position: static;
+  }
+}
+.prototypeFigure .row {
+  margin-top: 16px;
+}
+.prototypeLab .stack {
+  width: 100%;
+  min-width: 0;
+}
+.prototypeLab :is(.mapNote, details) {
+  white-space: pre-line;
+}
+.prototypeLab .opTable,
+.prototypeFigure .opTable {
+  max-width: 100%;
+  margin-top: 10px;
+}
+.prototypeLab label.mapVerify {
+  grid-template-columns: 20px 1fr;
+}
+.prototypeLab .mapGrid {
+  align-items: start;
+}
+.prototypeLab textarea:disabled {
+  opacity: 0.8;
+}
+.prototypeLab .mapPair {
+  align-items: center;
+}
+.prototypeLab .mapNote strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.prototypeLab .mapNote p + p {
+  margin-top: 10px;
+}

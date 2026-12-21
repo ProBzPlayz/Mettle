@@ -1,0 +1,183 @@
+.prose code,
+.guide code {
+  font:
+    500 0.91em/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--action);
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  white-space: pre-wrap;
+  padding: clamp(12px, 3cqw, 24px);
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  max-width: 100%;
+  font-size: 0.94em;
+  line-height: 1.45;
+}
+.guide,
+.instructions {
+  overflow-wrap: anywhere;
+}
+.guideGrid,
+.guideCompare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.guideCard {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.guideCard strong {
+  font: 550 1.26em/1.14 var(--serif);
+}
+.guideCard small {
+  font-weight: 700;
+  color: var(--action);
+  letter-spacing: 0.1em;
+}
+.guideHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: white;
+  background: var(--action);
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.guide svg {
+  flex-shrink: 0;
+}
+.guideFlow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.guideFlow .guideCard:nth-child(3) {
+  width: 86%;
+}
+.guideFlow .guideCard:nth-child(5) {
+  width: 72%;
+}
+.guideTags {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.guideTags span,
+.guideTags del,
+.guide mark {
+  background: var(--quiet);
+  color: var(--action);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.guideTags del,
+.guide mark {
+  background: var(--caution);
+  color: var(--warning);
+}
+.guide mark {
+  padding: 0 2px;
+}
+.guideCompare {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+}
+.guideCompare > .guideCard:first-child p {
+  margin-top: 10px;
+  color: var(--warning);
+  font-size: 0.94em;
+}
+.guideRow {
+  display: grid;
+  grid-template-columns: 1fr 18px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.guideRow strong,
+.guideRow svg,
+.guideCard b {
+  color: var(--action);
+}
+.guideRow:last-child {
+  border: none;
+}
+.guideCompare .guideRow {
+  grid-template-columns: 1.55fr 16px 1fr;
+  font-size: 0.93em;
+  padding: 6px 0;
+}
+.guideCompare .guideRow span {
+  color: var(--muted);
+}
+.guide.cases .guideCard {
+  margin-top: 25px;
+  position: relative;
+}
+.guide.cases .guideCard svg:first-child {
+  position: absolute;
+  top: -26px;
+  left: calc(50% - 12px);
+}
+.guide.cases .guideCard:last-child b,
+.guide.paths .guideRow:nth-last-child(3) strong {
+  color: var(--warning);
+}
+.instructions .mapNote p + p {
+  margin-top: 7px;
+}
+@container (max-width:630px) {
+  .guideGrid,
+  .guideCompare {
+    grid-template-columns: 1fr;
+  }
+  .guide.pattern .guideCard {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 3px;
+  }
+  .guide.pattern small {
+    grid-row: span 2;
+  }
+  .guideFlow .guideCard:nth-child(n) {
+    width: 100%;
+  }
+  .guide.cases .guideCard {
+    margin-top: 0;
+  }
+  .guide.cases .guideCard svg:first-child {
+    display: none;
+  }
+  .guide.cases .guideGrid {
+    border-left: 2px solid var(--accent);
+    padding: 10px 0 0 10px;
+    margin-left: 8px;
+  }
+}
+@container (max-width:380px) {
+  .guide .guideRow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .guideRow svg {
+    transform: rotate(90deg);
+  }
+}

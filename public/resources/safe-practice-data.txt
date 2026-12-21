@@ -1,0 +1,13 @@
+Safe practice-data reminder
+
+Before every exercise, ask:
+
+1. Is this data synthetic, public, or properly redacted?
+
+2. Is its use authorised for this learning activity?
+
+3. Could the remaining details identify a person or organisation?
+
+4. Can I complete the exercise with invented data instead?
+
+If the answer is uncertain, stop and use synthetic data.

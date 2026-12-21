@@ -1,0 +1,122 @@
+# Mettle • implementation and handover
+
+This repository contains the Mettle learning preview. Course version 2 separates Module 0 progress from old demonstration results. Local project work can be exported as text. In Module 0 the four checks, proposal, baseline, starting card and six correct assessment responses are required alongside marking each lesson complete. The scenario and personal selections are practice. No external deployment, account service, database or checkout has been configured.
+
+## Run it
+
+Tested on Node 24.18 and npm 11. Use the lockfile. Run these commands from the project root in PowerShell.
+
+```powershell
+npm ci
+npm run dev -- --hostname 127.0.0.1
+```
+
+Open http://127.0.0.1:3000. For this handover the production preview uses http://127.0.0.1:3220. Progress is per browser and origin, so changing ports creates a separate preview.
+
+## What to explore
+
+- Open **Courses** and filter by subject text or status. Six official courses appear in the specified order. Open a course or bookmark it.
+- The first course has the approved 10 modules, 53 lesson topics, 12 outcomes and 18 capstone requirements. The four published Module 0 lessons replace the demo material. Module 1 adds five lessons on workflow foundations. Module 2 adds five lessons on choosing an opportunity. Module 3 adds five lessons on workflow mapping. Module 4 adds five lessons on instruction design. Module 5 adds six lessons on controlled prototyping. Module 6 adds six lessons on reliability testing. Module 7 adds six lessons on responsible operation. Module 8 adds five lessons on measuring value and managing adoption. Module 9 adds six capstone lessons, completing all 53 lessons. Course 2 has a 10-module, 53-lesson outline. The first nine lessons are available independently of Course 1. Module 1 requires completion of Module 0 and adds five lessons on framing the decision. The remaining 44 lessons are planned. Courses 3–6 are planned.
+- Course 2 uses `analysisVisual` for the decision cycle, record display and portfolio map, and `analysisLab` for the optional inventory, topic and baseline. The 80% quiz requires 7 of 8. A topic edit reopens the baseline and clears its safety confirmation while preserving the draft. Project notes export as local text. The synthetic CSV includes 120 January enquiries (72 marked completed) and 60 February enquiries. Module 1 uses `frameVisual` and `frameLab` for the decision funnel, audience map, question revisions, measures and analysis brief. The brief imports earlier answers into blank fields only. Changes to the audience, measures or baseline reopen the brief for review and preserve the learner’s edits. Written responses use local self-review. The proposed capstone rubric is informational. When implementing the final module, wire its own completion activity and review destination in progress and dashboard.
+- **Preview a lesson** opens a text-first reader. Explore the workflow diagram and make an incorrect choice to see feedback. Retry, complete the check, mark the lesson complete and continue. Adjust text size or switch to focus mode.
+- Module 1 allows reading ahead. Completion requires Module 0, each lesson check, a confirmed AI role and control note and a minimum of 7 correct answers out of 8. Lesson 1.5 loads the local starting card. The reflection supports unknowns and can fill blank fields in the note. Project export combines the card and the control note. Learners may retry the quiz and retain a previous passing result.
+- Module 2 follows Module 1 and uses the same browser storage. Learners compare a primary task with a manual alternative and optionally another task. The six decisions contribute up to 6 points for the selected labels and 12 for reasoning assessed against a self-review rubric. Completion requires a confirmed review, all project steps, the lesson checks, and at least 7/8 quiz answers. The text export includes the starting card, role and control note, and decision record.
+- Module 3 carries the decision into a twelve-part canvas. Learners may map a safer alternative. Each required output links to a source, transformation or unknown rule. The review gate, exception table and final self-check feed a combined Modules 0–3 text download. The quiz requires 7/8. Free-text responses are self-reviewed and stored in this browser.
+- Module 4 reuses the confirmed workflow map. Learners filter synthetic context, trace required output fields, build five examples and define review and refusal rules. The seven automatic checks measure completeness only. Learners self-review the final instruction and can download Modules 0–4 together. No model service receives their work. Passing the quiz requires 7/8.
+- Module 5 carries the instruction package into a five-case dataset, a manual first-run record, connections, a trace log and a twelve-item review gate. Learners perform the run in their chosen practice environment and capture the original output before recording corrections. They can export Modules 0–5 and separate versioned instruction and workflow files. Redesign and stop decisions allow lesson completion while blocking a ready status. The quiz requires 7/8.
+- Module 6 locks the expected behaviour for at least eight cases before results are recorded. Learners compare three cases, annotate a fictional output, simulate boundaries and evaluate six acceptance criteria. A prototype awaiting redesign or investigation stays on the fictional route. Critical failures and simulated findings block continuation to responsible-use review. Editing the plan archives the latest run locally. Export the current Modules 0–6 report before further revisions. The quiz requires 7/8.
+- Module 7 adds fictional classification and rights exercises, an access register, privacy and fairness scenarios, an accountability review and a responsible-use plan. Proceed requires a controlled prototype, a supporting Module 6 decision, documented controls and confirmation of approvals. Redesign, escalation and rejection are valid outcomes. The Modules 0–7 package is generated locally. The quiz requires 7/8.
+- Module 8 records observed and estimated baseline values, six measurement rows, matched trial totals, training guidance and a decision memo. Adoption requires Module 7 to permit proceeding, an observed trial, passing gates and no critical failures. The memo and Modules 0–8 package download separately. The quiz requires 7/8.
+- **My learning** resumes work, lists bookmarked courses and can erase all local data. The project checklist records preparation only. A downloadable copy appears in Resources and the third lesson. Lesson 0.2 links to a fillable safety checklist.
+- Support uses an optional public mail link. Policies are marked pending review. Pricing remains a placeholder. There are no fabricated reviews, credentials, time estimates or enrolment claims.
+
+## Project map
+
+| Location | Purpose |
+| --- | --- |
+| app/ | Next.js App Router pages, metadata, sitemap, robots and error states |
+| app/globals.css and app/learning.css | Tailwind CSS, provisional tokens, responsive layouts and reading controls |
+| components/ | React and TypeScript UI, course catalogue, navigation, reader, activity feedback and dashboard |
+| content/courses.json | Ordered course content and stable identifiers |
+| lib/schema.ts and scripts/validate.ts | Zod schema, ID checks, file references and build validation |
+| lib/content.ts | Server-only import, draft filtering and lesson payload selection |
+| lib/progress.ts and components/Progress.tsx | Completion rules, browser persistence and recovery |
+| lib/account.ts | Server-side preview identity and future enrolment and submission types |
+| lib/site.ts | Tagline, pricing text, site URL and policy placeholders |
+| proxy.ts and next.config.ts | Per-request script policy and response headers |
+| public/ | Optimised site artwork and the public checklist file |
+| tests/ | Unit tests and Playwright browser checks with axe |
+
+The server renders public HTML per request to support script nonces. Interactive controls use client components. Course data stays separate from page layouts. Fonts are bundled locally with Fontsource. Source Serif 4 and DM Sans, the forest and ivory palette, and the illustrations are provisional. Edit the global tokens to change the theme. The original prompts and image paths are in ARTWORK.md.
+
+## Import course material
+
+1. Generate or edit UTF-8 JSON in `content/courses.json`. The top-level array controls catalogue order. Append a course by copying a planned record and giving it a unique, lowercase, hyphen-separated ID, approved title, category, status, positive integer version and cover. Add the cover file before validation. The first entry is featured.
+2. Add objects to `modules` in teaching order. Each needs an id, title and lessons array. Lesson IDs are unique across their course. Keep IDs stable through title changes. Parents determine course and module membership. The reader derives previous and next from accessible lessons in array order.
+3. For an existing lesson, retain its ID and replace the blocks array. Set state to `draft` for unpublished work, `outline` for a visible title with empty blocks, `demo` for public examples, or `published` for public lessons. Archived courses disable the reader. Course status alone does not restrict access to a published or demo lesson. Remove demo examples when releasing the real material.
+4. Use the first three lessons as working examples. Optional metadata includes description, minutes, objectives, safety, checked (ISO date), references, and assessment. Add ordered blocks matching lib/schema.ts. Text is plain text. Do not insert executable code, HTML or MDX. Reference links require HTTPS.
+5. Put only reviewed public assets in public/resources or public/covers. Use a simple filename with letters, numbers, hyphens or underscores and a supported extension. Images need alt text. Resource blocks need title, description and file, with optional source attribution. Private files need protected storage and server authorisation before use.
+6. Run `npm run validate`, preview, review and rebuild. Validation rejects unknown fields, duplicate IDs, invalid states, unsupported paths and missing files. Generated material still needs human editorial, safety and rights review. Increment the course version when progress should reset, especially when replacing demos or changing assessment rules or checklist order. Update the fixture expectations in tests when the approved catalogue changes.
+
+An example module for a development copy is shown below. Replace sample material before publication.
+
+```json
+{
+  "id": "sample-module",
+  "title": "Sample module",
+  "lessons": [{
+    "id": "sample-decision",
+    "title": "Sample decision",
+    "state": "draft",
+    "blocks": [
+      { "type": "heading", "text": "Review a draft" },
+      {
+        "type": "decision",
+        "id": "verify",
+        "required": true,
+        "prompt": "A draft contains an unverified date. What should happen next?",
+        "answers": [
+          { "text": "Verify it", "correct": true, "feedback": "A reliable record can confirm the date." },
+          { "text": "Send the draft", "feedback": "The recipient may rely on a date that has not been checked." }
+        ]
+      }
+    ]
+  }]
+}
+```
+
+### Block families
+
+- Text, headings, definitions, concepts, examples, annotations, notes, warnings, tips, recaps and code use text and optional title.
+- Image and diagram use a local file. Flowchart, interactive and tool demonstrations use labelled steps. Comparison uses the same data as a definition list.
+- Checks, decisions, classification, scenarios and simulations use choice-based feedback. A quiz groups several questions. Multiple correct answers turn on multi-select. Each answer requires explanatory feedback. The current simulation model is a choice with consequences. Bespoke simulations, free-text grading and complex branching require additional renderers.
+- Atlas blocks show process, pattern, failure and control diagrams. Sorting accepts alternative correct matches. Screen stores a yes/no decision path. Journal connects the reflection and project export to the starting card using the course version. Module prerequisites use the ID of an earlier module.
+- Exercises, reflections and assignments have self-check criteria. Rubrics display criteria. Sources and resources link to references or downloads.
+- For a new interaction add its strict schema to the block union, implement rendering in components/Blocks.tsx or Activity.tsx and add completion tests. Supply keyboard controls and textual alternatives.
+
+### Progress and assessment
+
+Opening a lesson only records the last visit. Successful checks and confirmed self-checks unlock manual completion. Optional activities do not block completion. A series uses passPercent, rounded up to the next whole correct answer. The default is 100%. Attempts are counted, and retries preserve an earlier success. The dashboard calculates completed lessons against those accessible and labels previews. A module requires all its listed lessons. Course 1 records local completion after all 53 lessons and required activities, including the confirmed capstone portfolio and 7/8 on the final quiz. This is a self-reviewed learning record. External submission, assessor grading and certification remain unavailable. The 18-section evidence dashboard replaces manual preparation ticks. Revisions reopen dependent confirmations. Learners can export a print-friendly offline HTML portfolio or a plain-text copy from lesson 9.6.
+
+## Verification and deployment
+
+```powershell
+npm run validate
+npm run check
+npm test
+npm audit
+npm run build
+npm run start -- --hostname 127.0.0.1 --port 3220
+```
+
+In a second PowerShell window in the same folder, use installed Google Chrome with `$env:CHROME='1'` then `npm run test:browser`. Alternatively install Playwright Chromium with `npx playwright install chromium` and leave CHROME unset. TEST_URL overrides the test origin. Use a disposable local preview for these tests.
+
+The production build, eighteen unit tests and browser flow passed at handover. Chrome checked 80 routes at 320, 390, 768, 1024 and 1440 CSS pixels for horizontal overflow, checked missing routes, and exercised lesson completion, persistence, downloads, search, bookmarks, reset and navigation. Automated axe checks covered representative desktop pages. No vulnerabilities were reported by npm audit at the time of testing. This is a point-in-time check. Manual screen-reader testing, other browsers and a security review of the eventual live services remain outstanding.
+
+For a deployment use a Next.js server host with Node 24, npm ci and npm run build. Use npm start on a self-hosted server behind HTTPS, or the host's Next.js integration. Static export is unsuitable for the nonce policy. On Vercel the production domain is used automatically when system variables are available. Set SITE_URL to the final HTTPS origin before building to override it for canonical links, the sitemap and social previews. Redeploy after connecting the domain. Set SUPPORT_EMAIL only to an approved public address. See .env.example. No secrets or services are required for the local demo. Keep the proxy active and avoid shared HTML caching. Retest production headers, links, assets and mobile layouts after deployment.
+
+## Security and launch boundaries
+
+The current preview accepts no credentials, contact submissions, project uploads or payments. It uses same-origin resources, per-request script nonces, frame restrictions and browser permission restrictions. Inline styles remain allowed. See the [Next.js CSP guide](https://nextjs.org/docs/app/guides/content-security-policy) for the nonce approach. The local progress record is editable and unsuitable for formal assessment. Correct answers for practice are visible to the browser. Public assets remain public even when a lesson is a draft.
+
+No database migrations apply to this version. Before collecting learner information, connect a verified provider such as Supabase Auth at lib/account.ts, implement account recovery and session checks, and verify enrolment on the server for each restricted page, file and mutation. Model course versions, learner enrolments, attempts, progress, submissions and reviews with owner-scoped row-level policies. Keep privileged keys on the server. Test cross-account isolation, retention, deletion, backups and recovery. Decide how to handle local progress before adding sync. Move graded answers and decisions server-side. Configure support, approve policies, finalise branding, and replace demo content before public course release.

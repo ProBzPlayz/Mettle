@@ -1,0 +1,126 @@
+.analysisChart {
+  background: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.analysisChart h3 {
+  margin-top: 6px;
+}
+.dataPath {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.dataPath li,
+.analysisChart button {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.9em;
+  line-height: 1.45;
+  text-align: left;
+}
+.dataPath li > div,
+.dataReturn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--action);
+  font-weight: 650;
+}
+.dataPath strong,
+.analysisChart strong {
+  display: block;
+  font-size: 1.12em;
+  margin: 12px 0 4px;
+}
+.dataPath li:nth-child(4) {
+  grid-area: 2/3;
+}
+.dataPath li:nth-child(5) {
+  grid-area: 2/2;
+}
+.dataPath li:last-child,
+.analysisChart button[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on);
+}
+.dataPath li:last-child div {
+  color: inherit;
+}
+.connector {
+  position: absolute;
+  top: calc(50% - 9px);
+  right: -22px;
+  color: var(--action);
+}
+.dataPath li:nth-child(3) .connector {
+  top: auto;
+  bottom: -22px;
+  right: calc(50% - 9px);
+  transform: rotate(90deg);
+}
+.dataPath li:nth-child(n + 4) .connector {
+  left: -22px;
+  transform: rotate(180deg);
+}
+.dataReturn {
+  justify-content: flex-start;
+  font-size: 0.9em;
+  border-top: 1px dashed var(--action);
+  padding-top: 12px;
+}
+.dataReturn svg {
+  flex-shrink: 0;
+}
+.recordGrid {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 6px;
+}
+.recordGrid i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--action);
+}
+.recordGrid i.selected {
+  background: var(--action);
+}
+.analysisChart button strong {
+  font-size: 1.45em;
+  margin-top: 0;
+}
+.analysisLab h4 {
+  font-size: 1.12em;
+  color: var(--action);
+  margin: 12px 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.analysisLab select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.analysisLab label {
+  min-width: 0;
+}
+@container (max-width:640px) {
+  .dataPath {
+    grid-template-columns: 1fr;
+  }
+  .dataPath li:nth-child(n) {
+    grid-area: auto;
+  }
+  .dataPath li:nth-child(n) .connector {
+    top: auto;
+    left: calc(50% - 9px);
+    bottom: -22px;
+    transform: rotate(90deg);
+  }
+  .recordGrid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}

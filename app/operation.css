@@ -1,0 +1,178 @@
+.opReview {
+  overflow-wrap: anywhere;
+}
+.opClass {
+  display: grid;
+  gap: 7px;
+  margin-block: 15px;
+}
+.opClass details,
+.opTriangle > div,
+.opOrbit > div,
+.opOutcomes > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--surface);
+}
+.opClass summary {
+  cursor: pointer;
+  font-weight: 640;
+  color: var(--action);
+}
+.opClass p {
+  padding-top: 8px;
+}
+.opFunnel {
+  text-align: center;
+}
+.opFunnel strong,
+.opFunnel b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--action);
+  color: var(--on);
+  border-radius: 10px;
+  padding: 13px;
+}
+.opFunnel p {
+  margin: 8px auto;
+  background: var(--caution);
+  color: var(--warning);
+  width: 87%;
+  padding: 10px;
+  border-radius: 8px;
+}
+.opFunnel svg,
+.opTriangle svg {
+  margin: 0 auto 5px;
+}
+.opFunnel strong svg {
+  margin: 0;
+  flex: none;
+}
+.opFunnel b {
+  width: 74%;
+  margin: auto;
+  background: var(--surface);
+  color: var(--action);
+  border: 1px solid var(--accent);
+}
+.opTriangle,
+.opOutcomes,
+.opOrbit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+}
+.opTriangle {
+  text-align: center;
+  row-gap: 40px;
+}
+.opTriangle > svg {
+  position: absolute;
+  width: 100%;
+  height: 86%;
+  color: var(--accent);
+}
+.opTriangle > div {
+  position: relative;
+}
+.opTriangle > div:first-of-type,
+.opTriangle > div:last-of-type {
+  grid-column: 1/-1;
+  width: 62%;
+  margin: auto;
+}
+.opTriangle > div:last-of-type,
+.opOrbit b {
+  background: var(--action);
+  color: var(--on);
+}
+.opReview :is(.opTriangle, .opOrbit, .opOutcomes) strong {
+  display: block;
+  font: 550 1.25em/1.13 var(--serif);
+  margin-bottom: 6px;
+}
+.opOrbit {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.opOrbit b {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  font: 550 1.42em/1.13 var(--serif);
+}
+.opIncident {
+  grid-column: 1/-1;
+}
+.opOutcomes span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--action);
+  margin-bottom: 14px;
+}
+.opOutcomes > div {
+  border-top: 4px solid var(--action);
+}
+.opOutcomes > div:nth-child(2),
+.opOutcomes > div:nth-child(3) {
+  border-top-color: var(--warning);
+}
+.opOutcomes > div:last-child {
+  border-top-color: var(--error);
+}
+.opLab .stack {
+  width: 100%;
+  min-width: 0;
+}
+.opLab .mapNote p {
+  margin-top: 6px;
+}
+.opLab .mapNote b {
+  display: block;
+}
+.opLab .mapGrid {
+  align-items: start;
+}
+@container (max-width:570px) {
+  .opOrbit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .opOrbit b {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  .opTriangle > div:first-of-type,
+  .opTriangle > div:last-of-type {
+    width: 85%;
+  }
+  .opOutcomes {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width:400px) {
+  .opOrbit,
+  .opTriangle {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .opTriangle > svg {
+    display: none;
+  }
+  .opTriangle > div:first-of-type,
+  .opTriangle > div:last-of-type,
+  .opFunnel b {
+    width: 100%;
+  }
+}

@@ -1,0 +1,190 @@
+.evidencePath {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.evidencePath > div {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 12px;
+  border-radius: 12px;
+}
+.evidencePath span,
+.evidencePath b {
+  color: var(--action);
+  font-size: 0.88em;
+}
+.evidencePath b {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.valueWheel {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.valueWheel > div,
+.valueWheel b {
+  border-radius: 13px;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.valueWheel svg {
+  color: var(--action);
+}
+.valueWheel strong,
+.timeTrack > strong {
+  display: block;
+  font: 550 1.26em/1.14 var(--serif);
+  margin-block: 9px;
+}
+.valueWheel b {
+  grid-column: 1/-1;
+  grid-row: 2;
+  text-align: center;
+  background: var(--action);
+  color: white;
+  font: 550 1.4em var(--serif);
+}
+.timeTrack {
+  margin-bottom: 24px;
+}
+.timeTrack > div {
+  display: flex;
+  position: relative;
+  gap: 4px;
+  padding-top: 6px;
+}
+.timeTrack > div:before {
+  content: "";
+  position: absolute;
+  inset: 22px 6% auto;
+  border-top: 2px solid var(--accent);
+}
+.timeTrack > div > div {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  font-size: 0.9em;
+}
+.timeTrack svg {
+  box-sizing: content-box;
+  padding: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  color: var(--action);
+}
+.timeTrack:nth-child(3) svg {
+  color: white;
+  background: var(--action);
+}
+.valueMatrix > div {
+  align-items: center;
+  min-height: 100px;
+}
+.valueMatrix > div:nth-child(4) {
+  background: var(--action);
+  color: white;
+}
+.valueMatrix > div:nth-child(5) {
+  color: var(--error);
+}
+.valueLab input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--muted);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 400;
+  border-radius: 9px;
+  padding: 12px;
+}
+.valueLab .valuePair {
+  display: grid;
+  width: 100%;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.valueLab .valuePair > strong {
+  grid-column: 1/-1;
+}
+.valueLab .valueResult {
+  width: 100%;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--action);
+  color: white;
+  line-height: 1.65;
+}
+.valueLab .valueResult :is(p, strong) {
+  color: var(--on);
+}
+.valueLab .valueResult strong {
+  font: 550 1.28em var(--serif);
+}
+.valueLab details > div {
+  white-space: pre-wrap;
+}
+.valueLab .mapGrid {
+  align-items: start;
+}
+@container (max-width:610px) {
+  .timeTrack > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .timeTrack > div:before {
+    display: none;
+  }
+  .timeTrack > div > div {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 8px;
+  }
+  .timeTrack svg {
+    margin: 0;
+    flex: none;
+  }
+  .valueWheel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .valueWheel b {
+    grid-row: 1;
+  }
+}
+@container (max-width:420px) {
+  .valueWheel,
+  .timeTrack > div {
+    grid-template-columns: 1fr;
+  }
+  .evidencePath > div {
+    grid-template-columns: auto 1fr;
+  }
+  .evidencePath b {
+    grid-column: 2;
+    padding: 0;
+    border: none;
+  }
+  .relMatrix.valueMatrix > div {
+    padding: 9px;
+  }
+  .valueLab .valuePair {
+    gap: 6px;
+  }
+  .valueLab .valuePair label {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,21 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.vercel/
+playwright-report/
+test-results/
+*.pem
+*.key
+# Local authoring material
+MASTER-PROMPT.md
+AGENTS.md
+DESIGN.md
+ARTWORK.md
+LESSON-TAGS.md
+# npm is the deployment package manager
+pnpm-lock.yaml
+pnpm-workspace.yaml
