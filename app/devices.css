@@ -1,0 +1,69 @@
+.devicePath,
+.zoneMap {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+.devicePath button,
+.zoneMap section {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 1rem;
+  line-height: 1.45;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.devicePath button {
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+}
+.devicePath button b {
+  display: block;
+  margin-bottom: 0.18rem;
+}
+.deviceFigure svg {
+  flex: none;
+}
+.deviceFigure button {
+  cursor: pointer;
+}
+.deviceFigure button:hover {
+  border-color: var(--action);
+}
+.deviceFigure .zoneMap section {
+  border: 2px dashed var(--action);
+}
+.zoneMap > div:nth-child(2) section {
+  background: var(--quiet);
+  border-style: solid;
+}
+.zoneMap h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.zoneRoutes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.zoneRoutes button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.deviceLab button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.deviceLab .decisionMatrix th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  width: 8rem;
+}

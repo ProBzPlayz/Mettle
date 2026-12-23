@@ -256,7 +256,7 @@ export function Portfolio({
       <h3>{block.title}</h3>
       <p className="muted">
         Use safe practice evidence only. Exclude credentials, private links and
-        identifying information. Work is saved in this browser.
+        identifying information.
       </p>
       {!d.upstream ? (
         <Link className="textLink" href="/learn/ai-workflows/m8-5#work-memo">
@@ -525,8 +525,7 @@ export function Portfolio({
           <h4 className="part">Final submission checks</h4>
           {rules.map((q, i) => tick("rule" + i, q))}
           <p className="muted">
-            Confirmation records your self-review locally. Nothing is uploaded
-            or graded by an assessor.
+            Confirmation records your self-review. No assessor grades this work.
           </p>
         </>
       )}

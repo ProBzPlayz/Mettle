@@ -12,14 +12,22 @@ export default function Page() {
       <h1>Contact & support</h1>
       <h2>Learning on Mettle</h2>
       <details>
+        <summary>How do I get a login code?</summary>
+        <p>
+          Use Sign up once, then Log in with the same email. Check spam and use
+          the newest code. If it expires, request a new one. Never share a code,
+          even with support.
+        </p>
+      </details>
+      <details>
         <summary>Where is my progress saved?</summary>
         <p>
           Open{" "}
           <Link className="underline" href="/dashboard">
             My learning
           </Link>{" "}
-          in the same browser and on the same device. Clearing site data or
-          closing a private session can remove your progress.
+          with the same email on any device. Wait for Saved before leaving. Use
+          only fictional information in workbook drafts.
         </p>
       </details>
       <details>

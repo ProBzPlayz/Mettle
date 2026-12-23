@@ -24,7 +24,7 @@ export default function Reader({
   course: Course;
   current: string;
 }) {
-  const { data, update } = useProgress();
+  const { data, update, status } = useProgress();
   const [focus, setFocus] = useState(false),
     [open, setOpen] = useState(false);
   const { lessons, finished } = summary(c, data);
@@ -130,8 +130,10 @@ export default function Reader({
             </div>
           )}
           <div className="localNote">
-            Progress and drafts stay in this browser. Use only fictional, public
-            or redacted information.
+            {status === "Local preview"
+              ? "Local preview · Saved in this browser."
+              : "Account sync · " + status + "."}{" "}
+            Use only fictional, public or redacted information.
           </div>
           <nav className="jumpList" aria-label="Jump to lesson activity">
             {l.blocks.map((b) =>

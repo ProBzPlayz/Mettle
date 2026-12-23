@@ -1,0 +1,263 @@
+.cyberWheel {
+  position: relative;
+  width: min(100%, 29rem);
+  aspect-ratio: 1;
+  align-self: center;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.cyberWheel svg:first-child {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.cyberWheel button {
+  width: max-content;
+  white-space: nowrap;
+  min-height: 2rem;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  padding: 2cqw 2.5cqw;
+  font-weight: 650;
+  font-size: clamp(0.75rem, 3.7cqw, 1rem);
+  cursor: pointer;
+  line-height: 1.25;
+}
+.cyberWheel button:hover {
+  border-color: var(--action);
+}
+.cyberWheel button[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on);
+  border-color: var(--action);
+}
+.cyberWheel > div {
+  position: absolute;
+  inset: 23% 21%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  font-size: clamp(0.73rem, 3.65cqw, 1rem);
+  line-height: 1.38;
+  gap: 2cqw;
+}
+.cyberWheel > div svg:first-child {
+  position: static;
+  width: 8cqw;
+  height: 8cqw;
+  color: var(--action);
+}
+.cyberLab,
+.cyberLab fieldset,
+.cyberLab .stack,
+.cyberLab select,
+.cyberLab input {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.cyberLab summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.cyberRatings {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+.cyberRatings label {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+}
+.cyberRatings input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--action);
+}
+.cyberRatings label:has(:checked) {
+  border-color: var(--action);
+  background: var(--quiet);
+}
+@container (max-width: 265px) {
+  .cyberWheel > div svg:first-child {
+    display: none;
+  }
+  .cyberWheel button {
+    padding: 1.5cqw;
+  }
+  .cyberWheel > div {
+    line-height: 1.18;
+  }
+}
+
+.depFlow > div {
+  display: grid;
+  justify-items: center;
+  color: var(--action);
+}
+.depFlow button,
+.depGrid > div,
+.depRow,
+.depMap > div > div {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  min-width: 0;
+}
+.depFlow button,
+.depGrid > div {
+  display: grid;
+  text-align: left;
+  gap: 0.25rem;
+  width: 100%;
+  cursor: pointer;
+}
+.depFlow button:hover {
+  border-color: var(--action);
+}
+.depFlow button[aria-pressed="true"],
+.depMap figcaption {
+  background: var(--action);
+  color: var(--on);
+}
+.depGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.6rem;
+}
+.depGrid > div {
+  cursor: auto;
+}
+.depGrid span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.depLab details {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.depRow[open] summary {
+  margin-bottom: 1rem;
+}
+.depRow .mapTile {
+  margin-bottom: 1rem;
+}
+.depMap {
+  overflow-wrap: anywhere;
+}
+.depMap figcaption {
+  border-radius: 1rem;
+  padding: 1rem;
+  font-weight: 650;
+}
+.depMap > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  margin-left: 0.8rem;
+  padding: 0.45rem 0 0.45rem 0.6rem;
+  border-left: 2px solid var(--action);
+  gap: 0.5rem;
+}
+.depMap > div > span {
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--action);
+  padding-bottom: 0.3rem;
+}
+.depMap > div.flagged > div {
+  border: 2px dashed var(--action);
+  border-radius: 2rem;
+  background: var(--quiet);
+}
+
+.accessOrbit {
+  width: min(100%, 24rem);
+  margin-inline: auto;
+  position: relative;
+  aspect-ratio: 1;
+}
+.accessOrbit > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.accessOrbit > div {
+  position: absolute;
+  inset: 21%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  line-height: 1.25;
+}
+.accessOrbit > div span {
+  font-size: 0.8rem;
+}
+.identityFig .accessOrbit > button {
+  padding: 0;
+  border: none;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 14%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  color: #153c38;
+  cursor: pointer;
+  font-weight: 700;
+}
+.identityFig .accessOrbit > button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--on);
+}
+.accessLegend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem;
+}
+.accessLegend button {
+  cursor: pointer;
+  padding: 0.75rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+}
+.accessLegend button[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on);
+}
+.accessLegend button:hover {
+  border-color: var(--action);
+}
+.identityLab button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.identityLab .mapTile b svg {
+  display: inline;
+}
+.identityLab .decisionMatrix table {
+  min-width: 47rem;
+}

@@ -1,0 +1,93 @@
+.limitsFig .stack,
+.limitsLab .stack,
+.strengthSteps,
+.reviewGrid {
+  min-width: 0;
+  width: 100%;
+}
+.strengthSteps,
+.reviewGrid {
+  display: grid;
+  gap: 10px;
+}
+.strengthSteps button {
+  justify-self: end;
+}
+.limitsFig button {
+  padding: 14px;
+  line-height: 1.45;
+}
+.limitsFig button b {
+  display: block;
+  margin-bottom: 4px;
+}
+.reviewGrid {
+  grid-template-columns: 1fr 1.2fr 1fr;
+}
+.reviewSample {
+  grid-area: 1/2/3/3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 14px;
+}
+.reviewSample button {
+  font-size: 0.86em;
+  padding: 10px;
+}
+.reviewLabel,
+.sharePath,
+.sharePath span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reviewLabel {
+  justify-content: space-between;
+  font-size: 0.86em;
+}
+.reviewTrack {
+  background: var(--quiet);
+  height: 13px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.reviewTrack i {
+  display: block;
+  height: 100%;
+  background: var(--action);
+}
+.sharePath {
+  font-size: 0.89em;
+  color: var(--action);
+  font-weight: 650;
+  justify-content: space-between;
+}
+.sharePath svg {
+  flex-shrink: 0;
+}
+.limitsLab .mapGrid label {
+  align-content: start;
+}
+.limitsLab select {
+  min-height: 46px;
+}
+@container (max-width:630px) {
+  .reviewGrid,
+  .limitsLab .mapGrid {
+    grid-template-columns: 1fr;
+  }
+  .reviewSample {
+    grid-area: auto;
+  }
+  .sharePath,
+  .sharePath span {
+    flex-direction: column;
+  }
+  .sharePath svg {
+    transform: rotate(90deg);
+  }
+}

@@ -1,3 +1,4 @@
+import { reopenInspection } from "./inspection";
 import type { RecordState } from "./progress";
 export const topics = [
   "Synthetic service enquiries by month and category",
@@ -68,5 +69,10 @@ export function editAnalysis(
   entries[prefix + "briefsafe"] = "";
   if (id === "topic") reset.push(c + ":m1-2:audience");
   if (id === "topic") reset.push(c + ":m0-3:topic");
-  return { ...r, entries, passed: r.passed.filter((x) => !reset.includes(x)) };
+  const next = {
+    ...r,
+    entries,
+    passed: r.passed.filter((x) => !reset.includes(x)),
+  };
+  return reopenInspection(next, c, ["source", "coverage", "report"]);
 }

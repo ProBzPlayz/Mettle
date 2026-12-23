@@ -396,7 +396,7 @@ export function Journal({ block: b, base }: Props<"journal">) {
         {error ||
           (passed
             ? "Confirmed in this browser."
-            : "Draft saved locally when browser storage is available. Use fictional or redacted information.")}
+            : "Use fictional or redacted information.")}
       </div>
       <div className="row">
         {final && (

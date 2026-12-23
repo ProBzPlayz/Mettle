@@ -193,7 +193,7 @@ export function Instruction({
       ) : (
         <p className="muted">
           Use synthetic or public information only. Do not create examples from
-          real private records. Drafts stay in this browser.
+          real private records.
         </p>
       )}
       {(id === "format" || id === "rules") &&

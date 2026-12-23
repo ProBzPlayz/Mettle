@@ -1,0 +1,77 @@
+.findingsFig .stack,
+.findingsLab .stack,
+.findingsFig ol,
+.findingsFig label {
+  min-width: 0;
+  width: 100%;
+}
+.findingsFig li {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--action);
+}
+.findingsFig li b {
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  width: 100%;
+}
+.findingsFig li span {
+  padding: 10px 14px;
+  border-left: 2px dashed var(--action);
+  margin-left: 8%;
+  font-size: 0.9em;
+}
+.findingsFig input {
+  accent-color: var(--action);
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.findingsFig .mapTile strong {
+  color: var(--action);
+  font-size: 1.6em;
+}
+.findBar {
+  height: 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.findBar div {
+  height: 100%;
+  background: var(--action);
+  border-radius: inherit;
+}
+.findingTable {
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.findingTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+}
+.findingTable :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 9px;
+  min-width: 6.3em;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.findingTable th {
+  background: var(--action);
+  color: var(--on);
+}
+.findingTable tbody tr:nth-child(even) {
+  background: var(--quiet);
+}
+.findingsLab select {
+  min-height: 46px;
+}

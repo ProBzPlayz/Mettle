@@ -1,0 +1,46 @@
+.incidentFigure {
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 22px;
+  background: linear-gradient(120deg, #eef4ff, #e2f7ef);
+  color: #173951;
+  border: 1px solid #c6dddd;
+}
+.incidentFigure figcaption {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.incidentSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+  gap: 6px;
+}
+.incidentSteps button {
+  background: white;
+  border-radius: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 14px 2px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.incidentSteps button[aria-pressed="true"] {
+  background: #155650;
+  color: white;
+}
+.incidentFigure summary {
+  cursor: pointer;
+}
+.incidentFigure ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.incidentLab small {
+  display: block;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.incidentLab .decisionMatrix td {
+  overflow-wrap: anywhere;
+}

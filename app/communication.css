@@ -1,0 +1,69 @@
+.pauseSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.65rem;
+}
+.pauseSteps button,
+.paymentLab button {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  text-align: left;
+  border-radius: 1rem;
+  padding: 1rem;
+  cursor: pointer;
+  line-height: 1.4;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.pauseSteps svg,
+.mockNote svg {
+  flex: none;
+}
+.pauseSteps button:hover,
+.paymentLab button:hover {
+  border-color: var(--action);
+}
+.pauseStop {
+  padding: 1rem;
+  border: 2px solid #cc5450;
+  border-radius: 1rem;
+  background: color-mix(in srgb, #dc625a 6%, var(--surface));
+}
+.pauseStop ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+  margin-top: 0.4rem;
+}
+.paymentLab li + li {
+  margin-top: 0.55rem;
+}
+.mockNote {
+  display: flex;
+  gap: 0.8rem;
+  border-inline-start: 3px solid var(--action);
+  padding: 1rem;
+  background: var(--quiet);
+  margin-bottom: 1rem;
+}
+.reportCard {
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--action);
+  border-radius: 1rem;
+}
+.reportCard dl > div {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.reportCard dt {
+  font-weight: 650;
+}
+.communicationLab .decisionMatrix table {
+  min-width: 50rem;
+}
+.communicationLab button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}

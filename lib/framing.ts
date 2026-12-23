@@ -1,3 +1,4 @@
+import { reopenInspection } from "./inspection";
 import type { RecordState } from "./progress";
 export const prompts = {
   audience: [
@@ -92,5 +93,12 @@ export function editFrame(
     reset.push(c + ":m1-5:brief");
     entries[prefix + "briefsafe"] = "";
   }
-  return { ...r, entries, passed: r.passed.filter((x) => !reset.includes(x)) };
+  const next = {
+    ...r,
+    entries,
+    passed: r.passed.filter((x) => !reset.includes(x)),
+  };
+  return id === "rewrite"
+    ? next
+    : reopenInspection(next, c, ["source", "coverage", "report"]);
 }

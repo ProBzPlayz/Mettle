@@ -482,7 +482,7 @@ export function Opportunity({ block: b, base }: Props) {
                 ? "Confirmed on this device."
                 : !valid
                   ? "Complete each field and review all options before confirming."
-                  : "Saved locally when browser storage is available."}
+                  : "Review your draft before continuing."}
             </p>
           </div>
         )}

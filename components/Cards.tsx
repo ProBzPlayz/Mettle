@@ -17,7 +17,7 @@ export function Save({
   course: CardData;
   full?: boolean;
 }) {
-  const { data, update } = useProgress();
+  const { data, update, signedIn } = useProgress();
   const saved = data.saved.includes(c.id);
   const text = saved ? "Remove from saved" : "Save course";
   return (
@@ -26,7 +26,13 @@ export function Save({
       title={text}
       aria-label={text + " • " + c.title}
       aria-pressed={saved}
-      onClick={() => update((r) => ({ ...r, saved: toggle(r.saved, c.id) }))}
+      onClick={() =>
+        !signedIn
+          ? window.location.assign(
+              "/login?next=" + encodeURIComponent("/courses/" + c.id),
+            )
+          : update((r) => ({ ...r, saved: toggle(r.saved, c.id) }))
+      }
     >
       {saved ? <BookmarkCheck size={20} /> : <Bookmark size={19} />}
       {full && (saved ? "Saved" : "Save course")}

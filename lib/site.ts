@@ -6,7 +6,7 @@ export const site = {
   tagline: ["Learn with purpose.", "Build real capability."],
   description:
     "Practical courses that bring together clear explanations, interactive exercises and real-world projects.",
-  price: "Pricing to be announced",
+  price: "Free during beta",
   url: new URL(
     process.env.SITE_URL ||
       (productionHost ? "https://" + productionHost : "http://localhost:3000"),
@@ -15,15 +15,15 @@ export const site = {
 export const policies = {
   privacy: [
     "Privacy policy",
-    "Learning progress, project drafts, preferences and bookmarks are stored in this browser. Anyone using the same browser profile can access them. Clear them in My learning.",
+    "Mettle uses Supabase to verify your email and store your profile, bookmarks, progress, preferences and practice drafts. Use fictional examples only. Reset learning data in My learning. Contact support to request account deletion.",
   ],
   terms: [
     "Terms of service",
-    "Courses are in development. Enrolment and payment are unavailable.",
+    "Courses are in development. Free beta access is limited to ten verified tester accounts and one owner. No payment details are required.",
   ],
   cookies: [
     "Cookie policy",
-    "The learning preview uses local storage. No advertising or analytics tools are connected.",
+    "Essential session cookies keep you signed in. The development preview uses browser storage. No advertising or analytics tools are connected.",
   ],
   accessibility: [
     "Accessibility statement",

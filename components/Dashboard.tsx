@@ -9,94 +9,118 @@ import { useProgress } from "./Progress";
 import { summary, blank, requiredIds, lessonKey } from "@/lib/progress";
 import type { Course } from "@/lib/schema";
 export default function Dashboard({ courses }: { courses: Course[] }) {
-  const { data, update } = useProgress();
+  const { data, update, status } = useProgress();
   const [confirm, setConfirm] = useState(false);
   const saved = courses.filter((c) => data.saved.includes(c.id));
+  const stats = courses.map((c) => summary(c, data));
   return (
     <>
-      {courses.map((c) => {
-        const { next, last, count, lessons, modules, complete } = summary(
-          c,
-          data,
-        );
-        if (!next) return null;
-        const preview = lessons.some((l) => l.state === "demo");
-        const pending = requiredIds(next).filter(
-          (id) => !data.passed.includes(lessonKey(c, next) + ":" + id),
-        );
-        const path = "/learn/" + c.id + "/";
-        return (
-          <section key={c.id} className="panel dash">
-            <Image alt="" src={c.cover} width={720} height={356} />
-            <div className="stack">
-              <span className="label">
-                {complete
-                  ? "Course complete"
-                  : count === lessons.length
-                    ? "Available lessons complete"
-                    : last
-                      ? "Continue learning"
-                      : preview
-                        ? "Try the learning preview"
-                        : "Start a course"}
-              </span>
-              <h2>
-                <Link href={"/courses/" + c.id}>{c.title}</Link>
-              </h2>
-              <Meter
-                count={count}
-                total={lessons.length}
-                label={preview ? "Preview lessons" : "Available lessons"}
-              />
-              {!preview && (
-                <p>
-                  {modules} of {c.modules.length} modules complete
-                </p>
-              )}
-              {last && (
-                <Link className="muted underline" href={path + last.id}>
-                  Last opened · {last.title}
-                </Link>
-              )}
-              {count !== lessons.length && (
-                <p>
-                  Up next · {next.title}
-                  {pending.length > 0 && " · " + pending.length + " required"}
-                </p>
-              )}
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  className="btn small"
-                  href={
-                    complete && c.capstone
-                      ? path + "m9-6#work-portfolio"
-                      : path + next.id
-                  }
-                >
-                  {complete && c.capstone
-                    ? "Review portfolio"
+      <div className="betaStats">
+        <div>
+          <strong>{stats.filter((x) => x.last && !x.complete).length}</strong>In
+          progress
+        </div>
+        <div>
+          <strong>{stats.reduce((n, x) => n + x.count, 0)}</strong>Lessons
+          complete
+        </div>
+        <div>
+          <strong>{saved.length}</strong>Saved courses
+        </div>
+      </div>
+      {[...courses]
+        .sort(
+          (a, b) =>
+            Number(!!summary(b, data).last) - Number(!!summary(a, data).last),
+        )
+        .map((c) => {
+          const { next, last, count, lessons, modules, complete } = summary(
+            c,
+            data,
+          );
+          if (!next) return null;
+          const preview = lessons.some((l) => l.state === "demo");
+          const pending = requiredIds(next).filter(
+            (id) => !data.passed.includes(lessonKey(c, next) + ":" + id),
+          );
+          const path = "/learn/" + c.id + "/";
+          return (
+            <section key={c.id} className="panel dash">
+              <Image alt="" src={c.cover} width={720} height={356} />
+              <div className="stack">
+                <span className="label">
+                  {complete
+                    ? "Course complete"
                     : count === lessons.length
-                      ? "Review lesson"
+                      ? "Available lessons complete"
                       : last
-                        ? "Continue"
+                        ? "Continue learning"
                         : preview
-                          ? "Preview a lesson"
-                          : "Start lesson"}{" "}
-                  <ArrowRight size={18} />
-                </Link>
-                {c.capstone && (
-                  <Link
-                    className="textLink"
-                    href={"/courses/" + c.id + "#project"}
-                  >
-                    Capstone checklist
+                          ? "Try the learning preview"
+                          : "Start a course"}
+                </span>
+                <h2>
+                  <Link href={"/courses/" + c.id}>{c.title}</Link>
+                </h2>
+                <Meter
+                  count={count}
+                  total={lessons.length}
+                  label={preview ? "Preview lessons" : "Available lessons"}
+                />
+                {!preview && (
+                  <p>
+                    {modules} of {c.modules.length} modules complete
+                  </p>
+                )}
+                {last && (
+                  <Link className="muted underline" href={path + last.id}>
+                    Last opened · {last.title}
                   </Link>
                 )}
+                {count !== lessons.length && (
+                  <p>
+                    Up next · {next.title}
+                    {pending.length > 0 && " · " + pending.length + " required"}
+                  </p>
+                )}
+                <div className="flex flex-wrap gap-4">
+                  <Link
+                    className="btn small"
+                    href={
+                      complete && c.capstone
+                        ? path +
+                          (c.id === "data-analysis"
+                            ? "m9-6#work-package"
+                            : "m9-6#work-portfolio")
+                        : path + next.id
+                    }
+                  >
+                    {complete && c.capstone
+                      ? c.id === "data-analysis"
+                        ? "Review analysis package"
+                        : "Review portfolio"
+                      : count === lessons.length
+                        ? "Review lesson"
+                        : last
+                          ? "Continue"
+                          : preview
+                            ? "Preview a lesson"
+                            : "Start lesson"}{" "}
+                    <ArrowRight size={18} />
+                  </Link>
+                  {c.capstone && (
+                    <Link
+                      className="textLink"
+                      href={"/courses/" + c.id + "#project"}
+                    >
+                      Capstone checklist
+                    </Link>
+                  )}
+                </div>
               </div>
-            </div>
-          </section>
-        );
-      })}
+            </section>
+          );
+        })}
       <section id="saved" className="stack mt-6">
         <h2>Saved courses</h2>
         {saved.length ? (
@@ -132,7 +156,10 @@ export default function Dashboard({ courses }: { courses: Course[] }) {
           <div className="stack">
             <p>
               Remove all project drafts, progress, bookmarks and preferences
-              from this browser?
+              {status === "Local preview"
+                ? "from this browser"
+                : "from your account on every device"}
+              ?
             </p>
             <div className="flex flex-wrap gap-5">
               <button className="btn small" onClick={() => setConfirm(false)}>
@@ -141,7 +168,7 @@ export default function Dashboard({ courses }: { courses: Course[] }) {
               <button
                 className="danger"
                 onClick={() => {
-                  update(() => blank);
+                  update((r) => (r.name ? { ...blank, name: r.name } : blank));
                   setConfirm(false);
                 }}
               >
@@ -151,7 +178,9 @@ export default function Dashboard({ courses }: { courses: Course[] }) {
           </div>
         ) : (
           <button className="danger" onClick={() => setConfirm(true)}>
-            Clear local data
+            {status === "Local preview"
+              ? "Clear local data"
+              : "Reset learning data"}
           </button>
         )}
       </section>

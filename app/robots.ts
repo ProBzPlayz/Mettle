@@ -4,7 +4,15 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/dashboard", "/learn/", "/policies/"],
+      disallow: [
+        "/api/",
+        "/account",
+        "/login",
+        "/signup",
+        "/dashboard",
+        "/learn/",
+        "/policies/",
+      ],
     },
     sitemap: new URL("/sitemap.xml", site.url).href,
   };

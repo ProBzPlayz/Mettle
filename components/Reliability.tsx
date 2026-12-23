@@ -164,7 +164,7 @@ export function Reliability({
       </span>
       <h3>{block.title}</h3>
       <p className="muted">
-        Use synthetic or public material only. Work stays in this browser. No
+        Use synthetic or public material only.  No
         input is sent to an AI service.
       </p>
       {!d.approved ? (

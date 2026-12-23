@@ -414,7 +414,7 @@ export function Workbook({ block: b, base }: Props<"workbook">) {
         {error ||
           (passed
             ? "Confirmed on this device. No work has been sent for grading."
-            : "Drafts are stored only in this browser. Use general descriptions and export a copy for your records.")}
+            : "Use general descriptions and export a copy for your records.")}
       </div>
       <div className="row">
         <button className="btn small" disabled={passed}>

@@ -22,6 +22,26 @@ import { ValueVisual } from "./ValueVisual";
 import { Portfolio, PortfolioVisual } from "./Portfolio";
 import { AnalysisLab, AnalysisVisual } from "./Analysis";
 import { FrameLab, FrameVisual } from "./Framing";
+import { InspectionLab, InspectionVisual } from "./Inspection";
+import { PrepLab, PrepVisual } from "./Preparation";
+import { FindingsLab, FindingsVisual } from "./Findings";
+import { CompareLab, CompareVisual } from "./Comparison";
+import { ChartLab, ChartVisual } from "./Charts";
+import { LimitsLab, LimitsVisual } from "./Limits";
+import { DecisionLab, DecisionVisual } from "./Decision";
+import { CapLab, CapVisual } from "./Capstone";
+import { CyberLab, CyberCycle } from "./Cyber";
+import { DependencyLab, DependencyVisual } from "./Dependencies";
+import { IdentityLab, IdentityVisual } from "./Identity";
+import { DeviceLab, DeviceVisual } from "./Devices";
+import {
+  CommunicationLab,
+  PaymentSequence,
+  PauseVisual,
+} from "./Communication";
+import { PrivacyLab, LifecycleVisual } from "./Privacy";
+import { CloudLab, CloudVisual } from "./Cloud";
+import {IncidentLab,IncidentVisual} from "./Incident";
 import { Practice } from "./Activity";
 export function Resource({
   item,
@@ -86,8 +106,45 @@ export function RenderBlock({ item: b, base }: { item: Block; base: string }) {
   if (b.type === "portfolio") return <Portfolio block={b} base={base} />;
   if (b.type === "portfolioVisual")
     return <PortfolioVisual block={b} base={base} />;
+  if (b.type === "capLab") return <CapLab block={b} base={base} />;
+  if (b.type === "capVisual") return <CapVisual title={b.title} />;
+  if (b.type === "decisionLab") return <DecisionLab block={b} base={base} />;
+  if (b.type === "decisionVisual") return <DecisionVisual block={b} />;
+  if (b.type === "limitsLab") return <LimitsLab block={b} base={base} />;
+  if (b.type === "limitsVisual") return <LimitsVisual block={b} />;
+  if (b.type === "chartLab") return <ChartLab block={b} base={base} />;
+  if (b.type === "chartVisual") return <ChartVisual block={b} />;
+  if (b.type === "compareLab") return <CompareLab block={b} base={base} />;
+  if (b.type === "compareVisual") return <CompareVisual block={b} />;
+  if (b.type === "findingsLab") return <FindingsLab block={b} base={base} />;
+  if (b.type === "findingsVisual") return <FindingsVisual block={b} />;
+  if (b.type === "prepLab") return <PrepLab block={b} base={base} />;
+  if (b.type === "prepVisual") return <PrepVisual block={b} />;
+  if (b.type === "inspectionLab")
+    return <InspectionLab block={b} base={base} />;
+  if (b.type === "inspectionVisual") return <InspectionVisual block={b} />;
   if (b.type === "frameLab") return <FrameLab block={b} base={base} />;
   if (b.type === "frameVisual") return <FrameVisual block={b} />;
+  if(b.type==="incidentLab")return <IncidentLab block={b} base={base}/>;
+if(b.type==="incidentVisual")return <IncidentVisual title={b.title}/>;
+  if (b.type === "cloudLab") return <CloudLab block={b} base={base} />;
+  if (b.type === "cloudVisual") return <CloudVisual title={b.title} />;
+  if (b.type === "privacyLab") return <PrivacyLab block={b} base={base} />;
+  if (b.type === "lifecycleVisual") return <LifecycleVisual title={b.title} />;
+  if (b.type === "communicationLab")
+    return <CommunicationLab block={b} base={base} />;
+  if (b.type === "pauseVisual") return <PauseVisual title={b.title} />;
+  if (b.type === "paymentSequence")
+    return <PaymentSequence block={b} base={base} />;
+  if (b.type === "deviceLab") return <DeviceLab block={b} base={base} />;
+  if (b.type === "deviceVisual") return <DeviceVisual block={b} />;
+  if (b.type === "identityLab") return <IdentityLab block={b} base={base} />;
+  if (b.type === "identityVisual") return <IdentityVisual title={b.title} />;
+  if (b.type === "dependencyLab")
+    return <DependencyLab block={b} base={base} />;
+  if (b.type === "dependencyVisual") return <DependencyVisual block={b} />;
+  if (b.type === "cyberLab") return <CyberLab block={b} base={base} />;
+  if (b.type === "cyberCycle") return <CyberCycle title={b.title} />;
   if (b.type === "analysisLab") return <AnalysisLab block={b} base={base} />;
   if (b.type === "analysisVisual") return <AnalysisVisual block={b} />;
   if (b.type === "opVisual") return <OpVisual block={b} />;

@@ -23,9 +23,25 @@ try {
     "/courses",
     "/courses/ai-workflows",
     "/courses/data-analysis",
+    ...[1, 2, 3, 4, 5, 6].map((n) => "/learn/data-analysis/m9-" + n),
+    ...[1, 2, 3, 4, 5].map((n) => "/learn/data-analysis/m8-" + n),
+    ...[1, 2, 3, 4, 5].map((n) => "/learn/data-analysis/m7-" + n),
+    ...[1, 2, 3, 4, 5].map((n) => "/learn/data-analysis/m6-" + n),
+    ...[1, 2, 3, 4, 5, 6].map((n) => "/learn/data-analysis/m5-" + n),
+    ...[1, 2, 3, 4, 5, 6].map((n) => "/learn/data-analysis/m4-" + n),
+    ...[1, 2, 3, 4, 5, 6].map((n) => "/learn/data-analysis/m3-" + n),
+    ...[1, 2, 3, 4, 5].map((n) => "/learn/data-analysis/m2-" + n),
     ...[1, 2, 3, 4, 5].map((n) => "/learn/data-analysis/m1-" + n),
     ...[1, 2, 3, 4].map((n) => "/learn/data-analysis/m0-" + n),
     "/courses/cyber-safety",
+    ...[1, 2, 3, 4, 5].map((n) => "/learn/cyber-safety/m6-" + n),
+    ...[1,2,3,4,5].map(n=>"/learn/cyber-safety/m7-"+n),
+    ...[1, 2, 3, 4, 5, 6].map((n) => "/learn/cyber-safety/m5-" + n),
+    ...[1, 2, 3, 4, 5].map((n) => "/learn/cyber-safety/m4-" + n),
+    ...[1, 2, 3, 4, 5, 6].map((n) => "/learn/cyber-safety/m3-" + n),
+    ...[1, 2, 3, 4, 5, 6].map((n) => "/learn/cyber-safety/m2-" + n),
+    ...[1, 2, 3, 4, 5].map((n) => "/learn/cyber-safety/m1-" + n),
+    ...[1, 2, 3, 4].map((n) => "/learn/cyber-safety/m0-" + n),
     "/courses/python",
     "/courses/project-operations",
     "/courses/digital-marketing",
@@ -68,7 +84,7 @@ try {
       !url.startsWith("/policies") &&
       ![
         "/courses/python",
-        "/courses/cyber-safety",
+
         "/courses/project-operations",
         "/courses/digital-marketing",
       ].includes(url)
@@ -82,7 +98,8 @@ try {
   }
   console.log("Route checks", errors);
   for (const url of [
-    "/learn/data-analysis/m2-1",
+    "/learn/data-analysis/m9-7",
+    "/learn/cyber-safety/m8-1",
     "/courses/missing",
     "/learn/ai-workflows/m9-7",
     "/policies/unknown",
@@ -909,7 +926,7 @@ try {
   await series([0, 1, 2, 0, 0, 0, 0, 1], true);
   await finishData(4, 2);
   await p.goto("/dashboard");
-  await text("4 of 9").waitFor();
+  await text("4 of 53").waitFor();
   await p.goto("/learn/data-analysis/m1-1", { waitUntil: "networkidle" });
   await match([0, 2, 3, 4, 1]);
   for (const [i, answer] of [1, 1, 1, 0, 1].entries()) {
@@ -946,9 +963,986 @@ try {
     }
   }
   await p.goto("/dashboard");
-  await text("9 of 9").waitFor();
+  await text("9 of 53").waitFor();
+  await p.goto("/learn/data-analysis/m2-1", { waitUntil: "networkidle" });
+  await match([0, 3, 2, 4]);
+  for (const [i, id] of [
+    "structure",
+    "source",
+    "inspection",
+    "coverage",
+    "report",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (i === 2) {
+      await p.locator(".inspect button").nth(1).click();
+      assert.equal(await p.locator(".inspect tbody tr").count(), 2);
+    }
+    if (i === 3) await scenario(2);
+    if (i === 4) {
+      await panel.locator("select").selectOption("Unsuitable");
+      await panel.getByLabel("Rows", { exact: true }).fill("120");
+      await panel.getByLabel("Fields", { exact: true }).fill("6");
+    }
+    await populate(id);
+    if (i === 2) {
+      for (const [j, n] of ["120", "116", "3", "4"].entries())
+        await panel
+          .locator("textarea")
+          .nth(j + 1)
+          .fill(n);
+      await btn("Confirm inspection").click();
+      await panel.getByText(/must add up/).waitFor();
+      await panel.locator("textarea").nth(3).fill("4");
+    }
+    await panel.locator("input").last().check();
+    await btn("Confirm " + id).click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 4) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export inspection pack").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /Issue Q-01[\s\S]*This analysis covers[\s\S]*Unsuitable/,
+      );
+      await series([0, 1, 2, 1, 0, 1, 1, 1], true);
+    }
+    await check([1, 0, 2, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 4) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/data-analysis/m2-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("14 of 53").waitFor();
+  await p.goto("/learn/data-analysis/m3-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "files",
+    "blanks",
+    "standardise",
+    "derive",
+    "validate",
+    "log",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (i === 0 || i === 4 || i === 5)
+      await panel.getByText("Use earlier answers in blank fields").click();
+    if (i === 1) {
+      const tree = p.locator("figure.prepFig");
+      for (const answer of ["Yes", "No", "Yes", "Yes"])
+        await tree
+          .getByRole("button", { name: answer, exact: true })
+          .last()
+          .click();
+      await tree.getByText("Revise the question or stop.").waitFor();
+    }
+    if (i === 3)
+      await p
+        .locator("figure.prepFig")
+        .getByText("Duration", { exact: true })
+        .click();
+    if (i === 4) {
+      await btn("Simulate two lost rows").click();
+      await p.getByText(/Trace the two missing/).waitFor();
+    }
+    await populate(id);
+    if (i === 0)
+      for (const [label, name] of Object.entries({
+        "Original filename": "enquiries.csv",
+        "Working-copy filename": "working.csv",
+        "Preparation log filename": "changes.txt",
+        "Analysis output filename": "summary.csv",
+      }))
+        await panel
+          .getByRole("textbox", { name: label, exact: true })
+          .fill(name);
+    const selects = await panel.locator("select").all();
+    for (const [n, el] of selects.entries())
+      await el.selectOption({
+        index: i === 1 ? [4, 2, 3, 4, 1, 1, 4, 2, 2, 3][n] : 1,
+      });
+    if (i === 4)
+      for (const [n, v] of [
+        "120",
+        "120",
+        "0",
+        "Check",
+        "119",
+        "119",
+        "0",
+      ].entries())
+        await panel.locator("textarea").nth(n).fill(v);
+    if (i === 5) await panel.getByLabel("Number of records affected").fill("1");
+    await panel.locator("input").last().check();
+    await panel.locator("button.btn").click();
+    if (i === 5) {
+      await panel.getByText(/inspection found the source unsuitable/).waitFor();
+      await panel
+        .getByRole("combobox", { name: "Readiness", exact: true })
+        .selectOption("Stop");
+      await panel.locator("input").last().check();
+      await btn("Confirm log").click();
+    }
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 5) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export preparation pack").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /working.csv[\s\S]*Manual sample check 03[\s\S]*Change P-01[\s\S]*Stop/,
+      );
+      await series([1, 2, 0, 1, 1, 1, 0, 1], true);
+    }
+    await check([1, 2, 2, 0, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 5) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/data-analysis/m3-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("20 of 53").waitFor();
+  await p.goto("/learn/data-analysis/m4-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "categories",
+    "numeric",
+    "distribution",
+    "periods",
+    "selection",
+    "findings",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if ([0, 2, 3].includes(i))
+      await panel.getByText("Use example in blank fields").click();
+    if (i === 0) await panel.getByText("55.6%", { exact: true }).waitFor();
+    if (i === 1) await p.locator(".findingsFig input").press("End");
+    if (i === 2)
+      assert.equal(await panel.getByText("9.6", { exact: true }).count(), 3);
+    if (i === 3) await btn("Per operating day").click();
+    if (i >= 4)
+      await panel.getByText("Use earlier answers in blank fields").click();
+    await populate(id);
+    for (const [j, el] of (await panel.locator("select").all()).entries())
+      await el.selectOption({
+        index:
+          i === 1 ? [4, 2, 1, 6][j] : i === 3 ? [1, 6, 4, 2][j] : j ? 2 : 1,
+      });
+    await panel.locator("input").last().check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 5) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export findings pack").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /Simulated exercise[\s\S]*55.6%[\s\S]*9.6[\s\S]*Analysis date/,
+      );
+      await series([0, 0, 0, 0, 1, 0, 0, 0], true);
+    }
+    await check([1, 1, 1, 0, 2, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 5) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/data-analysis/m4-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("26 of 53").waitFor();
+  await p.goto("/learn/data-analysis/m5-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "definition",
+    "differences",
+    "rates",
+    "campaign",
+    "claims",
+    "comparison",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (i === 0 || i === 5)
+      await panel.getByText("Use earlier answers in blank fields").click();
+    if (i === 0) await panel.getByLabel("Group or period A").fill("January");
+    if (i === 1) {
+      await p.locator("figure.compareFig input").press("Home");
+      await text("Undefined").waitFor();
+      for (const [n, values] of [
+        ["20", "25"],
+        ["3", "60"],
+        ["-6", "-20"],
+        ["-300", "-25"],
+      ].entries())
+        for (const [j, v] of values.entries())
+          await panel
+            .locator("textarea")
+            .nth(n * 3 + j)
+            .fill(v);
+    }
+    if (i === 2) {
+      await btn("Show proportions").click();
+      await panel.getByText("Use example in blank fields").click();
+      await panel.getByText("B · 24 / 300 = 8%").waitFor();
+    }
+    if (i === 3) await panel.locator("input").first().check();
+    if (i === 5) {
+      await panel.getByLabel("Value for A").fill("60");
+      await panel.getByLabel("Value for B").fill("66");
+    }
+    await populate(id);
+    for (const [j, el] of (await panel.locator("select").all()).entries())
+      await el.selectOption({
+        index: i === 1 ? [2, 1, 2, 2][j] : i === 4 ? [1, 3, 2, 3, 1][j] : 2,
+      });
+    await panel.locator("input").last().check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 5) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export comparison pack").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /24 \/ 300 = 8%[\s\S]*6 percentage points[\s\S]*10%/,
+      );
+      await series([2, 0, 3, 1, 1, 3, 0, 2], true);
+    }
+    await check([0, 0, 1, 0, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 5) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/data-analysis/m5-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("32 of 53").waitFor();
+  await p.goto("/learn/data-analysis/m6-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "match",
+    "axes",
+    "caption",
+    "quality",
+    "dashboard",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (i === 1) {
+      await p.locator("figure.chartLesson input").press("Home");
+      await p.getByText(/1.25 times as long/).waitFor();
+    }
+    if (i === 2) await btn("5 · Annotation").click();
+    if (i === 4) {
+      await panel.getByText("Use earlier answers in blank fields").click();
+      await panel.locator("input").first().check();
+      const rows = panel.getByRole("textbox", { name: "Labels and values" });
+      await rows.nth(0).fill("A | 40\nB | 50");
+      await rows.nth(1).fill("Jan | 40\nFeb | NA\nMar | 50");
+      await rows.nth(2).fill("General | 30\nTechnical | 40");
+    }
+    for (const [j, el] of (await panel.locator("select").all()).entries())
+      await el.selectOption({
+        index: i === 0 ? [1, 3, 5, 6, 4][j] : i === 4 ? [1, 3, 2][j] : 1,
+      });
+    await populate(id);
+    await panel.locator("input").last().check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 4) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export dashboard").click(),
+      ]);
+      const html = (await import("node:fs")).readFileSync(
+        await file.path(),
+        "utf8",
+      );
+      assert.match(html, /Feb[\s\S]*Missing[\s\S]*Quality review/);
+      const offline = await context.newPage();
+      await offline.setContent(html);
+      assert.equal(await offline.locator("table").count(), 3);
+      assert.equal(await offline.locator("svg circle").count(), 2);
+      assert.equal(await offline.locator("svg line").count(), 3);
+      assert.equal(await offline.locator("script").count(), 0);
+      await offline.close();
+      await series([1, 3, 2, 0, 2, 1, 0, 3], true);
+    }
+    await check([0, 0, 2, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 4) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/data-analysis/m6-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("37 of 53").waitFor();
+  await p.goto("/learn/data-analysis/m7-1", { waitUntil: "networkidle" });
+  await p.locator(".strengthSteps button").last().click();
+  await p.getByText(/Check case mix and recording rules/).waitFor();
+  await match([4, 2, 5, 1, 3, 0]);
+  for (const [i, id] of [
+    "uncertainty",
+    "scope",
+    "language",
+    "fairness",
+    "limits",
+  ].entries()) {
+    if (i) {
+      const panel = p.locator("#work-" + id);
+      if (i !== 2)
+        await panel.getByText("Use earlier answers in blank fields").click();
+      if (i === 3) {
+        await btn("Aggregate West and East").click();
+        await text("Other areas").waitFor();
+        await scenario(2);
+      }
+      if (i === 4) await btn("Add limitation").click();
+      await populate(id);
+      for (const [j, el] of (await panel.locator("select").all()).entries())
+        await el.selectOption({ index: i === 3 && j === 1 ? 2 : 1 });
+      await panel.locator("input").last().check();
+      await panel.locator("button.btn").click();
+      if (i === 3) {
+        await panel.getByText(/Stop and seek qualified/).waitFor();
+        await panel.locator("select").last().selectOption("Escalate or stop");
+        await panel.locator("input").last().check();
+        await panel.locator("button.btn").click();
+      }
+      await panel.getByText("Confirmed in this browser.").waitFor();
+      if (i === 4) {
+        const [file] = await Promise.all([
+          p.waitForEvent("download"),
+          btn("Export private review pack").click(),
+        ]);
+        assert.match(
+          (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+          /Escalate or stop[\s\S]*Scope and coverage[\s\S]*Limitation 2[\s\S]*Plain-language note/,
+        );
+        await series([2, 1, 3, 0, 2, 3, 1, 0], true);
+      }
+    }
+    await check([1, 0, 1, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 4) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/data-analysis/m7-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("42 of 53").waitFor();
+  await p.goto("/learn/data-analysis/m8-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "choice",
+    "evidence",
+    "options",
+    "proposal",
+    "handover",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (i === 2) await scenario(2);
+    if (i !== 2)
+      await panel.getByText("Use earlier answers in blank fields").click();
+    await populate(id);
+    if (i === 1)
+      for (const j of [0, 1, 2])
+        await panel
+          .locator("textarea")
+          .nth(j * 7)
+          .fill("Observed pattern " + j);
+    if (i === 2) await panel.locator("textarea").first().fill("Monitor only");
+    await panel.locator("input").last().check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 4) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export private decision brief").click(),
+      ]);
+      const brief = (await import("node:fs")).readFileSync(
+        await file.path(),
+        "utf8",
+      );
+      assert.match(
+        brief,
+        /Escalate or stop[\s\S]*Observed pattern 2[\s\S]*Monitor only/,
+      );
+      assert.doesNotMatch(brief, /Briefing rehearsal/);
+      await series([2, 1, 3, 0, 2, 3, 1, 0], true);
+    }
+    await check(1);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 4) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/data-analysis/m8-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("47 of 53").waitFor();
+  await p.goto("/learn/data-analysis/m9-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "charter",
+    "assembly",
+    "audit",
+    "signoff",
+    "defence",
+    "package",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (i === 3) await scenario(1);
+    if (i === 5) await series([2, 1, 3, 0, 2, 3, 1, 0, 3, 2], true);
+    if ([0, 1, 4, 5].includes(i))
+      await panel
+        .getByRole("button", {
+          name:
+            i === 1
+              ? "Suggest locations and owners for blank fields"
+              : "Use earlier answers in blank fields",
+        })
+        .click();
+    if (i === 1) {
+      for (const card of await panel.locator("details.mapTile").all()) {
+        await card.locator("summary").click();
+        await card.locator("select").selectOption("Checked");
+        await card.locator("input").fill("2026-12-20");
+      }
+    }
+    await populate(id);
+    if (i === 0) await panel.locator("select").selectOption("Synthetic");
+    if (i === 5)
+      for (const el of await panel.locator("select").all())
+        if (!(await el.inputValue())) await el.selectOption("Clear");
+    await panel.locator("input").last().check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 5) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export private capstone").click(),
+      ]);
+      const copy = (await import("node:fs")).readFileSync(
+        await file.path(),
+        "utf8",
+      );
+      assert.match(
+        copy,
+        /Escalate or stop[\s\S]*README[\s\S]*Observed pattern 2[\s\S]*Decision record[\s\S]*Learner reflection/,
+      );
+    }
+    await check([2, 1, 2, 2, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 5) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/data-analysis/m9-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("Review analysis package").waitFor();
   await text("53 of 53").waitFor();
-  await text("Available lessons complete").waitFor();
+  assert.equal(
+    await p.getByText("Course complete", { exact: true }).count(),
+    2,
+  );
+  await p.goto("/learn/cyber-safety/m0-1", { waitUntil: "networkidle" });
+  await btn("Next · Identify →").click();
+  await p.locator("#work-confidence input").first().check();
+  await p.reload({ waitUntil: "networkidle" });
+  assert.ok(await p.locator("#work-confidence input").first().isChecked());
+  async function advanceCyber(i) {
+    await check([1, 2, 2, 2][i - 1]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 4) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/cyber-safety/m0-" + (i + 1));
+    }
+  }
+  await advanceCyber(1);
+  await match([2, 1, 0, 3]);
+  await scenario(2);
+  await advanceCyber(2);
+  for (const id of ["roles", "contacts", "baseline"]) {
+    const panel = p.locator("#work-" + id);
+    if (id === "baseline") await btn("Use scenario from card").click();
+    for (const [j, el] of (await panel.locator("select").all()).entries())
+      await el.selectOption({ index: id === "roles" ? 1 + (j % 2) : 1 });
+    for (const [j, el] of (await panel.locator("textarea").all()).entries())
+      if (!(await el.inputValue())) await el.fill("Fictional studio " + j);
+    for (const [j, el] of (
+      await panel.locator('input[type="date"]').all()
+    ).entries())
+      await el.fill("2027-02-0" + (j + 1));
+    await panel.locator("input[type=checkbox]").check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (id !== "roles") {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        panel.getByRole("button", { name: /Export/ }).click(),
+      ]);
+      const saved = (await import("node:fs")).readFileSync(
+        await file.path(),
+        "utf8",
+      );
+      assert.match(saved, /Fictional studio 0/);
+      if (id === "baseline")
+        assert.match(
+          saved,
+          /Responsibilities[\s\S]*Baseline 5[\s\S]*Question 3/,
+        );
+    }
+    if (id === "contacts") await advanceCyber(3);
+  }
+  await series([2, 1, 3, 0, 2, 3, 1, 0], true);
+  await advanceCyber(4);
+  await p.goto("/dashboard");
+  await text("4 of 42").waitFor();
+  await p.goto("/learn/cyber-safety/m1-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "services",
+    "assets",
+    "trust",
+    "priorities",
+    "targets",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (i === 3) await scenario(1);
+    if (i === 1) {
+      await btn("Add asset").click();
+      await panel.getByText(/Exclude last row/).click();
+    }
+    for (const [j, row] of (
+      await panel.locator("details.depRow").all()
+    ).entries()) {
+      if (j) await row.locator("summary").click();
+      for (const [k, el] of (await row.locator("select").all()).entries()) {
+        const index =
+          i === 1 && k === 0
+            ? 1 + (j % 5)
+            : i === 2 && j === 1
+              ? 2
+              : i === 3 && k === 0
+                ? 1 + j
+                : 1;
+        await el.selectOption({ index });
+      }
+      if (i === 2 && j === 1) await row.locator("input").first().check();
+      if (i === 3 && j === 3)
+        await row
+          .getByRole("button", { name: "Use asset details in blank fields" })
+          .click();
+      for (const [k, el] of (await row.locator("textarea").all()).entries())
+        if (!(await el.inputValue()))
+          await el.fill("Studio " + id + " " + j + "." + k);
+      for (const el of await row.locator("input[type=date]").all())
+        await el.fill("2027-03-02");
+    }
+    await panel.locator("input[type=checkbox]").last().check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 4) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export private map").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /S-003[\s\S]*A-012[\s\S]*Unknown ownership[\s\S]*R-008[\s\S]*Improvement targets/,
+      );
+      await series([2, 1, 3, 0, 2, 3, 1, 0], true);
+    }
+    await check(1);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 4) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/cyber-safety/m1-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("9 of 42").waitFor();
+  await p.goto("/learn/cyber-safety/m2-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "ranking",
+    "practice",
+    "mfa",
+    "matrix",
+    "recovery",
+    "access",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (!i) {
+      await p.locator(".accessOrbit button").nth(5).click();
+      await p
+        .locator(".identityFig")
+        .getByText("6 · Sign-in and change alerts")
+        .first()
+        .waitFor();
+      await btn("Move B up").click();
+    }
+    if (i === 2 || i === 4) await scenario(i === 2 ? 1 : 2);
+    if ([2, 4, 5].includes(i))
+      await panel.getByText("Use earlier answers in blank fields").click();
+    for (const [j, row] of (await panel.locator(".depRow").all()).entries()) {
+      if (i && j) await row.locator("summary").click();
+      for (const [k, el] of (await row.locator("select").all()).entries())
+        if (!(await el.inputValue()))
+          await el.selectOption({
+            index:
+              i === 3 && j === 2 && k === 1
+                ? 5
+                : i === 1 && j === 1 && k === 0
+                  ? 2
+                  : 1,
+          });
+      for (const [k, el] of (await row.locator("textarea").all()).entries())
+        if (!(await el.inputValue()))
+          await el.fill("Fictional " + id + " " + j + "." + k);
+      for (const el of await row.locator("input[type=date]").all())
+        await el.fill("2027-04-02");
+    }
+    await panel.locator("input[type=checkbox]").check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 5) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export private account plan").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /1 · B\.[\s\S]*Time-limited[\s\S]*A-001[\s\S]*AC-003[\s\S]*Open items/,
+      );
+      await series([2, 1, 3, 0, 2, 3, 1, 0, 3, 2], true);
+    }
+    await check(i === 4 ? 0 : 1);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 5) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/cyber-safety/m2-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("15 of 42").waitFor();
+  await p.goto("/learn/cyber-safety/m3-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "maintenance",
+    "devices",
+    "wireless",
+    "extensions",
+    "physical",
+    "controls",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (i === 0) {
+      await p.locator(".devicePath button").nth(1).click();
+      await text("Device · Verify").waitFor();
+      await btn("Add item").click();
+      await panel.getByText(/Exclude last entry/).click();
+    }
+    if (i === 2) {
+      await p.locator(".zoneRoutes button").nth(2).click();
+      await text("Support dependency · Verify").waitFor();
+    }
+    if (i === 3) await scenario(2);
+    if ([0, 2, 4, 5].includes(i))
+      await panel.getByText("Use earlier answers in blank fields").click();
+    for (const [j, row] of (
+      await panel.locator("details.depRow").all()
+    ).entries()) {
+      if (j) await row.locator("summary").click();
+      for (const el of await row.locator("select").all())
+        if (!(await el.inputValue())) await el.selectOption({ index: 1 });
+      for (const [k, el] of (await row.locator("textarea").all()).entries())
+        if (!(await el.inputValue()))
+          await el.fill("Fictional " + id + " " + j + "." + k);
+      for (const el of await row.locator("input[type=date]").all())
+        await el.fill("2027-04-02");
+    }
+    await panel.locator("input[type=checkbox]").check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 5) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export private device plan").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /Maintenance inventory[\s\S]*Main laptop[\s\S]*Remote tool C[\s\S]*DV-003[\s\S]*Incident routes/,
+      );
+      await series([2, 1, 3, 0, 2, 3, 1, 0, 3, 2], true);
+    }
+    await check([2, 0, 1, 1, 0, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 5) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/cyber-safety/m3-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("21 of 42").waitFor();
+  await p.goto("/learn/cyber-safety/m4-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "pressure",
+    "messages",
+    "verification",
+    "reporting",
+    "culture",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (!i) {
+      await p.locator(".pauseSteps button").nth(2).click();
+      await text(
+        "Use an established contact from your records or an approved support route.",
+      ).waitFor();
+    }
+    if (i === 2) {
+      const steps = [
+        "Pause the payment.",
+        "Use a known supplier contact route from existing records.",
+        "Confirm the change with an authorised supplier contact.",
+        "Use the organisation’s approval process.",
+        "Record the verification and any unresolved concern.",
+      ];
+      await btn(steps[2]).click();
+      await text("First, prevent money from moving.").waitFor();
+      for (const step of steps) await btn(step).click();
+    }
+    if ([1, 3, 4].includes(i))
+      await panel.getByText("Use earlier answers in blank fields").click();
+    for (const [j, row] of (
+      await panel.locator("details.depRow").all()
+    ).entries()) {
+      if (j) await row.locator("summary").click();
+      for (const el of await row.locator("select").all())
+        await el.selectOption("Unexpected");
+      for (const [k, el] of (await row.locator("textarea").all()).entries())
+        if (!(await el.inputValue()))
+          await el.fill("Fictional " + id + " " + j + "." + k);
+      for (const el of await row.locator("input[type=date]").all())
+        await el.fill("2027-04-02");
+    }
+    await panel.locator("input[type=checkbox]").check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i >= 3) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn(
+          i === 3
+            ? "Download printable card"
+            : "Export private communication plan",
+        ).click(),
+      ]);
+      const saved = (await import("node:fs")).readFileSync(
+        await file.path(),
+        "utf8",
+      );
+      if (i === 3)
+        assert.match(
+          saved,
+          /Pause and report[\s\S]*Fictional reporting[\s\S]*2027-04-02/,
+        );
+      else {
+        assert.match(
+          saved,
+          /M-03[\s\S]*Remote-support request[\s\S]*Fictional reporting[\s\S]*Near misses[\s\S]*Supplier payment verification/,
+        );
+        await series([2, 1, 3, 0, 2, 3, 1, 0, 3, 2], true);
+      }
+    }
+    await check([2, 2, 1, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 4) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/cyber-safety/m4-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("26 of 42").waitFor();
+  await p.goto("/learn/cyber-safety/m5-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "information",
+    "minimise",
+    "sharing",
+    "retention",
+    "backups",
+    "dataflow",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (!i) {
+      await p.locator(".lifeSteps button").nth(4).click();
+      await text(
+        "The recovery owner checks coverage and records an authorised restore test with a synthetic copy.",
+      ).waitFor();
+      await btn("Add information set").click();
+      await panel.getByText(/Exclude last set/).click();
+    }
+    if (i === 2 || i === 4) await scenario(i === 2 ? 1 : 2);
+    if (i === 0 || i === 3)
+      await panel.getByText("Use earlier answers in blank fields").click();
+    for (const [j, row] of (
+      await panel.locator("details.depRow").all()
+    ).entries()) {
+      if (j) await row.locator("summary").click();
+      for (const [k, el] of (await row.locator("select").all()).entries())
+        await el.selectOption({ index: i === 1 && k === 8 ? 2 : 1 });
+      if (i === 5 && j === 0)
+        await panel.getByText("Use this set in blank fields").click();
+      for (const [k, el] of (await row.locator("textarea").all()).entries())
+        if (!(await el.inputValue()))
+          await el.fill("Fictional " + id + " " + j + "." + k);
+      for (const el of await row.locator("input[type=date]").all())
+        await el.fill("2027-04-02");
+    }
+    await panel.locator("input[type=checkbox]").check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 5) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export private data plan").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /D-008[\s\S]*Resolution category · Aggregate[\s\S]*Hold exception[\s\S]*Restore tested[\s\S]*AI and online-tool handling rule/,
+      );
+      await series([2, 1, 3, 0, 2, 3, 1, 0, 3, 2], true);
+    }
+    await check([1, 1, 1, 2, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 5) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/cyber-safety/m5-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("32 of 42").waitFor();
+  await p.goto("/learn/cyber-safety/m6-1", { waitUntil: "networkidle" });
+  for (const [i, id] of [
+    "boundary",
+    "settings",
+    "suppliers",
+    "remote",
+    "continuity",
+  ].entries()) {
+    const panel = p.locator("#work-" + id);
+    if (!i) {
+      await p.locator(".cloudSplit button").nth(1).click();
+      await text(
+        "Does the service agreement cover restoration of a deleted customer file?",
+      ).waitFor();
+    }
+    if (i === 2 || i === 4) await scenario(i === 2 ? 2 : 1);
+    if (i) await panel.getByText("Use earlier answers in blank fields").click();
+    for (const [j, row] of (
+      await panel.locator("details.depRow").all()
+    ).entries()) {
+      if (j) await row.locator("summary").click();
+      for (const [k, el] of (await row.locator("select").all()).entries())
+        await el.selectOption({ index: 1 + (k % 4) });
+      for (const [k, el] of (await row.locator("textarea").all()).entries())
+        if (!(await el.inputValue()))
+          await el.fill("Fictional " + id + " " + j + "." + k);
+      for (const el of await row.locator("input[type=date]").all())
+        await el.fill("2027-04-02");
+    }
+    await panel.locator("input[type=checkbox]").check();
+    await panel.locator("button.btn").click();
+    await panel.getByText("Confirmed in this browser.").waitFor();
+    if (i === 4) {
+      for (const n of [1, 2, 3]) {
+        await panel
+          .getByRole("button", { name: "Card " + n, exact: true })
+          .click();
+        const [card] = await Promise.all([
+          p.waitForEvent("download"),
+          btn("Download card " + n).click(),
+        ]);
+        const body = (await import("node:fs")).readFileSync(
+          await card.path(),
+          "utf8",
+        );
+        assert.ok(body.startsWith("Failure card " + n));
+        assert.equal(body.match(/Failure card /g).length, 1);
+      }
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        btn("Export private cloud review").click(),
+      ]);
+      assert.match(
+        (await import("node:fs")).readFileSync(await file.path(), "utf8"),
+        /Email service[\s\S]*Contractor access plan[\s\S]*AI or connected tool[\s\S]*Failure card 3[\s\S]*Transition and review/,
+      );
+      await series([2, 1, 3, 0, 2, 3, 1, 0, 3, 2], true);
+    }
+    await check([2, 1, 1, 1, 1][i]);
+    await btn("Mark complete").click();
+    await text("Lesson complete").waitFor();
+    if (i < 4) {
+      await text("Next lesson").click();
+      await p.waitForURL("**/cyber-safety/m6-" + (i + 2));
+    }
+  }
+  await p.goto("/dashboard");
+  await text("37 of 42").waitFor();
+await p.goto("/learn/cyber-safety/m7-1",{waitUntil:"networkidle"});for(const [i,id] of ["signals","reporting","eventRecord","triage","nearMiss"].entries()){const panel=p.locator("#work-"+id);if(i===1||i===3)await scenario(i===1?1:2);
+if(i===1)await panel.getByText("Use earlier answers in blank fields").click();
+for(const [j,row] of (await panel.locator("details.depRow").all()).entries()){if(j)await row.locator("summary").click();for(const [n,el] of (await row.locator("select").all()).entries())await el.selectOption({index:i===0?[1,2,3,1,2][n]:1});for(const [k,el]of(await row.locator("textarea").all()).entries())if(!(await el.inputValue()))await el.fill("Fictional "+id+" "+j+"."+k);for(const [n,el] of (await row.locator("input[type=date]").all()).entries())await el.fill(n?"2027-05-02":"2027-04-02")}await panel.locator("input[type=checkbox]").check();await panel.locator("button.btn").click();await panel.getByText("Confirmed in this browser.").waitFor();if(i===4){const [file]=await Promise.all([p.waitForEvent("download"),btn("Export private escalation plan").click()]);assert.match((await import("node:fs")).readFileSync(await file.path(),"utf8"),/Fictional eventRecord/);await series([2,1,3,0,2,3,1,0,3,2],true)}await check([0,0,1,1,1][i]);await btn("Mark complete").click();await text("Lesson complete").waitFor();if(i<4){await text("Next lesson").click();await p.waitForURL("**/cyber-safety/m7-"+(i+2))}}await p.goto("/dashboard");await text("42 of 42").waitFor();
+  await p.goto("/learn/cyber-safety/m0-3", { waitUntil: "networkidle" });
+  await p
+    .locator("#work-roles textarea")
+    .first()
+    .fill("Revised responsibility");
+  await p.goto("/learn/cyber-safety/m0-4", { waitUntil: "networkidle" });
+  assert.ok(await btn("Export baseline").isDisabled());
+  assert.ok(await btn("Mark complete").isDisabled());
+  assert.equal(
+    await p.locator("#work-baseline textarea").first().inputValue(),
+    "Fictional studio 0",
+  );
+  await p.goto("/dashboard");
+  await p.goto("/learn/cyber-safety/m1-5", { waitUntil: "networkidle" });
+  assert.ok(await btn("Export private map").isDisabled());
+  assert.ok(await p.locator("#work-targets textarea").first().inputValue());
+  await p.goto("/dashboard");
+  await p.goto("/learn/cyber-safety/m2-6", { waitUntil: "networkidle" });
+  assert.ok(await btn("Export private account plan").isDisabled());
+  assert.ok(await p.locator("#work-access textarea").first().inputValue());
+  await p.goto("/dashboard");
+  await p.goto("/learn/cyber-safety/m3-6", { waitUntil: "networkidle" });
+  assert.ok(await btn("Export private device plan").isDisabled());
+  assert.ok(await p.locator("#work-controls textarea").first().inputValue());
+  await p.goto("/dashboard");
+  await p.goto("/learn/cyber-safety/m4-5", { waitUntil: "networkidle" });
+  assert.ok(await btn("Export private communication plan").isDisabled());
+  assert.ok(await p.locator("#work-culture textarea").first().inputValue());
+  await p.goto("/dashboard");
+  await p.goto("/learn/cyber-safety/m5-6", { waitUntil: "networkidle" });
+  assert.ok(await btn("Export private data plan").isDisabled());
+  assert.ok(await p.locator("#work-dataflow textarea").first().inputValue());
+  await p.goto("/dashboard");
+  await p.goto("/learn/cyber-safety/m6-5", { waitUntil: "networkidle" });
+  assert.ok(await btn("Export private cloud review").isDisabled());
+  assert.ok(await p.locator("#work-continuity textarea").first().inputValue());
+await p.goto("/learn/cyber-safety/m7-5",{waitUntil:"networkidle"});assert.ok(await btn("Export private escalation plan").isDisabled());
+  assert.ok(await p.locator("#work-nearMiss textarea").first().inputValue());
+  await p.goto("/dashboard");
   await btn("Clear local data").click();
   await btn("Yes, clear data").click();
   await text("0 of 53").waitFor();

@@ -1,0 +1,98 @@
+.prepFig ol,
+.prepFig .stack,
+.prepLab .stack {
+  width: 100%;
+  min-width: 0;
+}
+.prepFig li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--action);
+}
+.prepFig li + li {
+  margin-top: 4px;
+}
+.prepFig li div,
+.prepRule div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  color: var(--body);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  width: 100%;
+  font-weight: 620;
+}
+.prepFig li span {
+  color: var(--action);
+  font-size: 0.9em;
+}
+.prepFig li:last-child div {
+  background: var(--action);
+  color: var(--on);
+}
+.prepFig li:last-child span {
+  color: inherit;
+}
+.prepFig li p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 2px dashed var(--action);
+  padding: 12px;
+  font-size: 0.9em;
+}
+.prepFig button {
+  font-size: 0.92em;
+  padding: 10px 14px;
+}
+.prepFig svg {
+  flex-shrink: 0;
+}
+.prepRule {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.prepRule div {
+  align-items: start;
+  flex-direction: column;
+  height: 100%;
+  font-weight: 400;
+  font-size: 0.9em;
+  min-width: 0;
+}
+.prepRule b {
+  color: var(--action);
+  max-width: 100%;
+}
+.prepBar {
+  display: flex;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--line);
+  height: 26px;
+}
+.prepBar i {
+  border-right: 2px solid var(--paper);
+}
+.prepLab select {
+  min-height: 48px;
+}
+@container (max-width:640px) {
+  .prepRule {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .prepRule svg {
+    transform: rotate(90deg);
+  }
+  .prepRule div {
+    gap: 6px;
+  }
+}

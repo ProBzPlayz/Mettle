@@ -9,7 +9,7 @@ const links = [
   ["How it works", "/how-it-works"],
   ["About", "/about"],
 ];
-export default function Header() {
+export default function Header({ signedIn }: { signedIn: boolean }) {
   const path = usePathname();
   const [open, set] = useState(false);
   return (
@@ -39,23 +39,44 @@ export default function Header() {
           ))}
         </nav>
         <div className="actions">
-          <Link
-            href="/dashboard#saved"
-            className="icon saved"
-            aria-label="Saved courses"
-            title="Saved courses"
-            onClick={() => set(false)}
-          >
-            <Bookmark size={21} />
-          </Link>
-          <Link
-            href="/dashboard"
-            className="btn small"
-            onClick={() => set(false)}
-          >
-            <BookOpen size={18} />
-            My learning
-          </Link>
+          {!signedIn ? (
+            <>
+              <Link
+                href="/login"
+                className="textLink"
+                onClick={() => set(false)}
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup"
+                className="btn small"
+                onClick={() => set(false)}
+              >
+                Sign up
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/dashboard#saved"
+                className="icon saved"
+                aria-label="Saved courses"
+                title="Saved courses"
+                onClick={() => set(false)}
+              >
+                <Bookmark size={21} />
+              </Link>
+              <Link
+                href="/dashboard"
+                className="btn small"
+                onClick={() => set(false)}
+              >
+                <BookOpen size={18} />
+                My learning
+              </Link>
+            </>
+          )}
           <button
             id="menu"
             aria-label={open ? "Close menu" : "Open menu"}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { learner } from "@/lib/account";
 import { ArrowRight, CirclePlay } from "lucide-react";
 import { meta, site } from "@/lib/site";
 import { courses, samplePath } from "@/lib/content";
@@ -6,7 +7,8 @@ import { Cards } from "@/components/Cards";
 import { Method } from "@/components/Method";
 import Image from "next/image";
 export const metadata = meta(site.tagline.join(" "), "/");
-export default function Home() {
+export default async function Home() {
+  const member = await learner();
   return (
     <>
       <section className="hero">
@@ -34,9 +36,14 @@ export default function Home() {
               <Link className="btn" href="/courses">
                 Explore courses <ArrowRight size={20} />
               </Link>
-              <Link className="textLink" href={samplePath}>
-                <CirclePlay size={23} />
-                Start Module 0
+              <Link className="textLink" href={member ? samplePath : "/signup"}>
+                {member ? (
+                  <>
+                    <CirclePlay size={23} /> Start Module 0
+                  </>
+                ) : (
+                  "Join the free beta"
+                )}
               </Link>
             </div>
           </div>
@@ -64,7 +71,7 @@ export default function Home() {
       <Method />
       <section className="wrap feature">
         <div className="stack">
-          <span className="label">First in development</span>
+          <span className="label">Featured course</span>
           <h2>{courses[0].title}</h2>
           <p>{courses[0].description}</p>
           <Link href={"/courses/" + courses[0].id} className="btn">

@@ -2,6 +2,8 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/source-serif-4/standard.css";
 import "@fontsource-variable/source-serif-4/standard-italic.css";
 import "./globals.css";
+import "./account.css";
+import { learner } from "@/lib/account";
 import "./learning.css";
 import "./module.css";
 import "./foundations.css";
@@ -15,6 +17,19 @@ import "./value.css";
 import "./portfolio.css";
 import "./analysis.css";
 import "./framing.css";
+import "./inspection.css";
+import "./preparation.css";
+import "./findings.css";
+import "./comparison.css";
+import "./charts.css";
+import "./limits.css";
+import "./decision.css";
+import "./cyber.css";
+import "./devices.css";
+import "./communication.css";
+import "./privacy.css";
+import "./cloud.css";
+import "./incident.css";
 import Link from "next/link";
 import { site, policies } from "@/lib/site";
 import Header from "@/components/Header";
@@ -25,15 +40,20 @@ export const metadata = {
   title: { default: "Mettle", template: "%s | Mettle" },
   description: site.description,
 };
-export default function Root({ children }: { children: React.ReactNode }) {
+export default async function Root({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const user = await learner();
   return (
     <html lang="en-GB">
       <body>
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <ProgressProvider>
-          <Header />
+        <ProgressProvider key={user?.id ?? "guest"} user={user}>
+          <Header signedIn={!!user} />
           <main id="main">{children}</main>
         </ProgressProvider>
         <footer>

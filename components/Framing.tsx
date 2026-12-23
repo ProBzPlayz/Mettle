@@ -280,7 +280,7 @@ export function FrameLab({
       <h3>{title}</h3>
       <p>{instructions[id]}</p>
       <p className="muted">
-        Saved in this browser. Keep private information out of your answers.
+        Keep private information out of your answers.
       </p>
       {(brief || id === "audience") && (
         <div className="mapTile stack">

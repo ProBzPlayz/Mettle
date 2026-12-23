@@ -1,5 +1,6 @@
 import type { Course, Lesson, Question, Activity } from "./schema";
 export type RecordState = {
+  name?: string;
   saved: string[];
   last: Record<string, string>;
   done: string[];
@@ -100,7 +101,11 @@ export function summary(c: Course, r: RecordState) {
     modules === c.modules.length &&
     lessons.every((l) => l.state === "published") &&
     (c.capstone
-      ? r.passed.includes(keyOf(c) + ":m9-6:portfolio")
+      ? r.passed.includes(
+          keyOf(c) +
+            ":m9-6:" +
+            (c.id === "data-analysis" ? "package" : "portfolio"),
+        )
       : ["Updated", "Available"].includes(c.status));
   return { count, modules, lessons, last, next, complete, finished };
 }

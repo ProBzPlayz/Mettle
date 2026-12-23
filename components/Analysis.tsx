@@ -203,7 +203,7 @@ export function AnalysisLab({
       </span>
       <h3>{title}</h3>
       <p className="muted">
-        Drafts stay in this browser. Describe the process using invented or safe
+         Describe the process using invented or safe
         examples. Leave out names, private records and actual file paths.
       </p>
       {id === "topic" && (

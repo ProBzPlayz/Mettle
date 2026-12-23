@@ -133,7 +133,7 @@ export function Mapping({
       </span>
       <h3>{block.title}</h3>
       <p className="muted">
-        Use fictional or anonymised information. Drafts stay in this browser.
+        Use fictional or anonymised information.
       </p>
       {id === "canvas" && (
         <>

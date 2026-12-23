@@ -152,7 +152,7 @@ export function ValueLab({
       </span>
       <h3>{block.title}</h3>
       <p className="muted">
-        Use practice records and role names only. Drafts stay in this browser.
+        Use practice records and role names only.
       </p>
       {!d.op.passed("plan") ? (
         <Link className="textLink" href="/learn/ai-workflows/m7-6#work-plan">

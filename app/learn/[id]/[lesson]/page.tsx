@@ -1,3 +1,4 @@
+import {requireLearner} from "@/lib/account";
 import { getCourse, forNavigation } from "@/lib/content";
 import { available } from "@/lib/progress";
 import { notFound } from "next/navigation";
@@ -8,6 +9,7 @@ async function resolve({ params }: Props) {
   const course = getCourse(id);
   const current = available(course).find((l) => l.id === lesson);
   if (!current) notFound();
+  await requireLearner("/learn/"+course.id+"/"+current.id);
   return { course, current };
 }
 export async function generateMetadata(props: Props) {

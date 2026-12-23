@@ -205,8 +205,7 @@ export function PrototypeLab({
       </span>
       <h3>{block.title}</h3>
       <p className="muted">
-        Use synthetic, public or properly redacted practice data only. Drafts
-        stay in this browser. Enter “None” where a field has no applicable
+        Use synthetic, public or properly redacted practice data only.  Enter “None” where a field has no applicable
         value.
       </p>
       {!prior.passed("package") ? (
