@@ -32,6 +32,7 @@ import "./cloud.css";
 import "./incident.css";
 import Link from "next/link";
 import { site, policies } from "@/lib/site";
+import { Analytics } from "@/components/Analytics";
 import Header from "@/components/Header";
 import { ProgressProvider } from "@/components/Progress";
 export const dynamic = "force-dynamic";
@@ -72,6 +73,7 @@ export default async function Root({
             <div className="row legal">
               <span>© Mettle</span>
               <nav aria-label="Policies">
+                <Analytics />
                 {Object.entries(policies).map(([k, [name]]) => (
                   <Link key={k} href={"/policies/" + k}>
                     {name}

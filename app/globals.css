@@ -707,3 +707,10 @@ select {
     transform: none;
   }
 }
+
+footer .analyticsChoice {
+ position:fixed; z-index:150; bottom:16px; right:16px; width:min(430px,calc(100vw - 32px)); max-height:85dvh;overflow:auto;
+ color:var(--ink);background:var(--surface);padding:22px;box-shadow:0 8px 44px #102f2226;font-size:1rem;line-height:1.5;text-align:left;
+}
+footer .analyticsChoice p{margin:8px 0 16px;color:var(--body)}
+footer .analyticsChoice a{color:inherit}

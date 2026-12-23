@@ -21,10 +21,11 @@ export async function proxy(req: NextRequest) {
       "' 'strict-dynamic'" +
       (dev ? " 'unsafe-eval'" : ""),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
     "font-src 'self'",
     "frame-src 'none'",
-    "connect-src 'self'" + (dev ? " ws:" : ""),
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" +
+      (dev ? " ws:" : ""),
   ].join("; ");
   const token = req.cookies.get(refresh)?.value;
   let session: Session | undefined;

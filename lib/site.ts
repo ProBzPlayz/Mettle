@@ -15,7 +15,7 @@ export const site = {
 export const policies = {
   privacy: [
     "Privacy policy",
-    "Mettle uses Supabase to verify your email and store your profile, bookmarks, progress, preferences and practice drafts. Use fictional examples only. Reset learning data in My learning. Contact support to request account deletion.",
+    "Mettle uses Supabase to verify your email and store your profile, bookmarks, progress, preferences and practice drafts. If you opt in, Google Analytics receives browsing information such as page URLs and device details. Use fictional examples only. Reset learning data in My learning. Contact support to request account deletion.",
   ],
   terms: [
     "Terms of service",
@@ -23,7 +23,7 @@ export const policies = {
   ],
   cookies: [
     "Cookie policy",
-    "Essential session cookies keep you signed in. The development preview uses browser storage. No advertising or analytics tools are connected.",
+    "Essential session cookies keep you signed in. The development preview uses browser storage. With your permission, Google Tag Manager loads Google Analytics to measure page visits and interactions using cookies. Change your choice under Analytics settings in the footer. Your preference is stored in this browser.",
   ],
   accessibility: [
     "Accessibility statement",
