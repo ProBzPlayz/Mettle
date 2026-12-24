@@ -120,3 +120,6 @@ For a deployment use a Next.js server host with Node 24, npm ci and npm run buil
 ## Security and launch boundaries
 
 The free beta requires verified accounts on the server. Never commit credentials. See [the setup guide](BETA.md). Public resources and course outlines remain accessible. Client-side self-assessment is for practice only.
+
+
+The Mettle beta is open to its first ten testers.
