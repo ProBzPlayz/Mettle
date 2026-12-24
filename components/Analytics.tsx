@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 const key = "mettle.analytics.v1";
-const id = "GTM-56KWV4XD";
+const id = "GTM-MPQ6KD43";
 let previous: string | undefined;
 let track: ((...args: unknown[]) => void) | undefined;
 function loadTag() {
